@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>الاعتمادات - الإنشائي - تشييد DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/10 backdrop-blur-xl shadow-2xl z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="{{ url_for('dashboard') }}" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent flex items-center">
+                    <i class="bi bi-arrow-right text-2xl mr-3"></i>لوحة التحكم الرئيسية
+                </a>
+                <a href="/enshaei" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent flex items-center">
+                    <i class="bi bi-arrow-left text-2xl mr-3"></i>الإنشائي
+                </a>
+                <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">خروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Quick Links -->
+    <aside class="fixed left-8 top-32 w-64 bg-white/15 backdrop-blur-2xl rounded-3xl shadow-2xl p-6 border border-white/30 z-40 h-fit">
+        <h3 class="text-xl font-bold text-white mb-6">الاعتمادات - روابط سريعة</h3>
+        <div class="space-y-3">
+                <a href="{{ url_for('upload_page', dept='الإنشائي', subsection='dependencies') }}" class="flex items-center p-4 rounded-2xl bg-emerald-500/30 hover:bg-emerald-500/50 text-white font-semibold transition-all">
+                    <i class="bi bi-cloud-upload text-xl mr-3"></i>رفع ملفات جديدة
+                </a>
+            <a href="/enshaei" class="flex items-center p-4 rounded-2xl bg-indigo-500/30 hover:bg-indigo-500/50 text-white font-semibold transition-all">
+                <i class="bi bi-house text-xl mr-3"></i>الإنشائي الرئيسي
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-80 pt-32 px-8 py-12">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-16">
+                <div>
+                    <h1 class="text-5xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent mb-4">الاعتمادات - الإنشائي</h1>
+                    <p class="text-white/80 text-2xl">عرض المستندات المعتمدة والمعلقة من قسم الإنشائي</p>
+                </div>
+                <div class="w-32 h-32 bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl shadow-2xl flex items-center justify-center">
+                    <i class="bi bi-check-circle text-5xl text-white"></i>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-emerald-300 mb-2">{{ elaemadat_files|length|default(0) }}</div>
+                    <div class="text-white/80 text-lg">إجمالي المستندات</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-emerald-300 mb-2">{{ approved_count|default(0) }}</div>
+                    <div class="text-white/80 text-lg">معتمدة (100%)</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-yellow-300 mb-2">{{ pending_count|default(0) }}</div>
+                    <div class="text-white/80 text-lg">معلقة</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-orange-300 mb-2">{{ today_count|default(0) }}</div>
+                    <div class="text-white/80 text-lg">اليوم</div>
+                </div>
+            </div>
+
+            <!-- Filter & Actions -->
+            <div class="flex items-center justify-between mb-12">
+                <div class="flex space-x-4 space-x-reverse">
+                    <button class="px-8 py-4 bg-emerald-500/60 hover:bg-emerald-500 rounded-3xl font-bold shadow-xl transition-all text-white">اعتماد الكل</button>
+                    <button class="px-8 py-4 bg-yellow-500/60 hover:bg-yellow-500 rounded-3xl font-bold shadow-xl transition-all text-white">رفض الكل</button>
+                </div>
+                <select class="p-4 rounded-3xl bg-white/20 border border-white/30 text-white font-semibold min-w-[200px] focus:ring-4 focus:ring-emerald-500/30">
+                    <option>فلترة</option>
+                    <option>الكل</option>
+                    <option>معتمد اليوم</option>
+                    <option>معلق 3 أيام</option>
+                </select>
+            </div>
+
+            <!-- Approved Files Grid -->
+            <div class="mb-16">
+                <h2 class="text-4xl font-bold text-white mb-8 flex items-center">
+                    <i class="bi bi-check-circle-fill text-emerald-400 mr-4 text-4xl"></i>المعتمدة
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    {% for file in elaemadat_files if file.status == 'approved' %}
+                    <div class="group bg-emerald-500/20 backdrop-blur-xl rounded-3xl p-6 border border-emerald-400/50 hover:bg-emerald-500/30 transition-all">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-500 text-white">معتمد</span>
+                            <div class="flex space-x-1 space-x-reverse">
+                                <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-2 bg-emerald-400/50 hover:bg-emerald-400 rounded-xl text-white" target="_blank">
+                                    <i class="bi bi-download"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-white text-lg truncate mb-2">{{ file.filename }}</h4>
+                        <p class="text-white/70 text-sm mb-4">{{ file.upload_date.strftime('%Y-%m-%d') }}</p>
+                        <div class="flex items-center">
+                            <i class="bi bi-check-circle-fill text-emerald-400 text-xl mr-2"></i>
+                            <span class="text-emerald-300 font-bold">✅ معتمد بنجاح</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Pending Files -->
+            <div>
+                <h2 class="text-4xl font-bold text-white mb-8 flex items-center">
+                    <i class="bi bi-hourglass-split text-yellow-400 mr-4 text-4xl"></i>المعلقة
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                    {% for file in elaemadat_files if file.status == 'pending' %}
+                    <div class="group bg-yellow-500/20 backdrop-blur-xl rounded-3xl p-6 border border-yellow-400/50 hover:bg-yellow-500/30 transition-all">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-xl text-xs font-bold bg-yellow-500 text-white">معلق</span>
+                            <div class="flex space-x-1 space-x-reverse">
+                                <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500 rounded-xl text-white hover:scale-110 transition-all" title="اعتماد">
+                                    <i class="bi bi-check-lg"></i>
+                                </a>
+                                <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500 rounded-xl text-white hover:scale-110 transition-all" title="رفض">
+                                    <i class="bi bi-x-lg"></i>
+                                </a>
+
+                                {% if current_user.role in ['admin','users_manager'] %}
+                                <form method="post" action="{{ url_for('delete_file', file_id=file.id) }}" onsubmit="return confirm('حذف الملف؟');" class="inline">
+                                    <button type="submit" class="p-2 bg-red-500/20 hover:bg-red-500/30 rounded-xl text-red-200 transition-all hover:scale-110" title="حذف">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-white text-lg truncate mb-2">{{ file.filename }}</h4>
+                        <p class="text-white/70 text-sm">{{ file.upload_date.strftime('%Y-%m-%d') }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('status_update', function(data) {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
+

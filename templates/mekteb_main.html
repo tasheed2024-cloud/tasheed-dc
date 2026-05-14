@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}" lang="{% if lang == 'en' %}en{% else %}ar{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>المكتب الفني - Tasheed DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/10 backdrop-blur-xl shadow-2xl z-50 border-b border-white/20">
+        <div class="container mx-auto px-4 py-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <a href="{{ url_for('admin_depts') }}" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold px-4 py-1.5 rounded-lg shadow hover:shadow-md transition-all text-sm">
+                        <i class="bi bi-building-add mr-1"></i>{{ _('manage_depts') }}
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="text-lg font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent flex items-center">
+                        <i class="bi bi-arrow-right text-xl mr-2"></i>{{ _('back_dashboard2') }}
+                    </a>
+                </div>
+                <div class="flex bg-white/20 backdrop-blur-sm rounded-lg border border-white/20 overflow-hidden">
+                    <a href="{{ url_for('set_language', lang='ar') }}" class="px-3 py-1.5 text-white font-semibold hover:bg-white/30 transition-all text-sm {% if lang == 'ar' %}bg-white/40 font-bold{% endif %}">العربية</a>
+                    <div class="w-px bg-white/20"></div>
+                    <a href="{{ url_for('set_language', lang='en') }}" class="px-3 py-1.5 text-white font-semibold hover:bg-white/30 transition-all text-sm {% if lang == 'en' %}bg-white/40 font-bold{% endif %}">English</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 px-6" style="min-height: calc(100vh - 6rem);">
+        <header class="mb-8">
+            <div class="flex items-center space-x-3 space-x-reverse mb-4">
+                <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl shadow-xl flex items-center justify-center">
+                    <i class="bi bi-building-gear text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent mb-1">المكتب الفني</h1>
+                    <p class="text-white/80 text-sm">اختر المشروع لعرض الأقسام الفرعية والملفات</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Projects Cards -->
+        <section class="grid md:grid-cols-3 gap-6 mb-8">
+            <a href="{{ url_for('mekteb_project', project_name='مروج') }}" class="bg-gradient-to-br from-emerald-500/20 to-teal-600/20 backdrop-blur-xl rounded-2xl p-6 border border-emerald-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-4">
+                    <div class="w-14 h-14 bg-emerald-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-buildings text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">مشروع مروج</h3>
+                </div>
+                <p class="text-white/80 text-sm mb-4">ملفات مشروع مروج (معماري، إنشائي، كهرباء، ميكانيكا)</p>
+                <div class="flex items-center text-emerald-300 text-sm font-semibold">
+                    <span>عرض الملفات</span>
+                    <i class="bi bi-arrow-left mr-1"></i>
+                </div>
+            </a>
+            <a href="{{ url_for('mekteb_project', project_name='رايه') }}" class="bg-gradient-to-br from-blue-500/20 to-indigo-600/20 backdrop-blur-xl rounded-2xl p-6 border border-blue-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-4">
+                    <div class="w-14 h-14 bg-blue-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-buildings text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">مشروع رايه</h3>
+                </div>
+                <p class="text-white/80 text-sm mb-4">ملفات مشروع رايه (معماري، إنشائي، كهرباء، ميكانيكا)</p>
+                <div class="flex items-center text-blue-300 text-sm font-semibold">
+                    <span>عرض الملفات</span>
+                    <i class="bi bi-arrow-left mr-1"></i>
+                </div>
+            </a>
+            <a href="{{ url_for('mekteb_project', project_name='صواري') }}" class="bg-gradient-to-br from-orange-500/20 to-red-600/20 backdrop-blur-xl rounded-2xl p-6 border border-orange-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-4">
+                    <div class="w-14 h-14 bg-orange-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-buildings text-xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">مشروع صواري</h3>
+                </div>
+                <p class="text-white/80 text-sm mb-4">ملفات مشروع صواري (معماري، إنشائي، كهرباء، ميكانيكا)</p>
+                <div class="flex items-center text-orange-300 text-sm font-semibold">
+                    <span>عرض الملفات</span>
+                    <i class="bi bi-arrow-left mr-1"></i>
+                </div>
+            </a>
+        </section>
+
+        <!-- Stats -->
+        <section class="bg-white/20 backdrop-blur-xl rounded-2xl p-4 border border-white/30 shadow-xl text-center mb-8">
+            <h3 class="text-lg font-bold text-white mb-3">إحصائيات المكتب الفني</h3>
+            <div class="grid grid-cols-4 gap-4">
+                <div>
+                    <div class="text-2xl font-bold text-blue-300">{{ files|length }}</div>
+                    <div class="text-xs text-white/70">إجمالي الملفات</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-green-300">{{ files|selectattr('status', 'equalto', 'approved')|list|length }}</div>
+                    <div class="text-xs text-white/70">معتمدة</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-yellow-300">{{ files|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+                    <div class="text-xs text-white/70">معلقة</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-red-300">{{ files|selectattr('status', 'equalto', 'rejected')|list|length }}</div>
+                    <div class="text-xs text-white/70">مرفوضة</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('new_file', function(data) {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
+

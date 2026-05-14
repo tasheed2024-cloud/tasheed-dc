@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>قطعة 5 - الإنشائي - تشييد DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/10 backdrop-blur-xl shadow-2xl z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="{{ url_for('dashboard') }}" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent flex items-center">
+                    <i class="bi bi-arrow-right text-2xl mr-3"></i>لوحة التحكم الرئيسية
+                </a>
+                <a href="/enshaei" class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent flex items-center">
+                    <i class="bi bi-arrow-left text-2xl mr-3"></i>الإنشائي
+                </a>
+                <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">خروج</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Quick Links -->
+    <aside class="fixed left-8 top-32 w-64 bg-white/15 backdrop-blur-2xl rounded-3xl shadow-2xl p-6 border border-white/30 z-40 h-fit">
+        <h3 class="text-xl font-bold text-white mb-6">قطعة 5 - روابط سريعة</h3>
+        <div class="space-y-3">
+            <a href="/enshaei?sub=رفع_الملفات" class="flex items-center p-4 rounded-2xl bg-indigo-500/30 hover:bg-indigo-500/50 text-white font-semibold transition-all">
+                <i class="bi bi-cloud-upload text-xl mr-3"></i>رفع ملفات جديدة
+            </a>
+            <a href="/enshaei?sub=الاعتمادات" class="flex items-center p-4 rounded-2xl bg-emerald-500/30 hover:bg-emerald-500/50 text-white font-semibold transition-all">
+                <i class="bi bi-check-circle text-xl mr-3"></i>الاعتمادات
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-80 pt-32 px-8 py-12">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-16">
+                <div>
+                    <h1 class="text-5xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent mb-4">قطعة 5 - الإنشائي</h1>
+                    <p class="text-white/80 text-2xl">إدارة مستندات وقطعة 5 الخاصة بقسم الإنشائي</p>
+                </div>
+                <div class="w-32 h-32 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-3xl shadow-2xl flex items-center justify-center">
+                    <i class="bi bi-grid-3x3-gap text-5xl text-white"></i>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-blue-300 mb-2">{{ qetaa5_files|length|default(0) }}</div>
+                    <div class="text-white/80 text-lg">إجمالي الملفات</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-green-300 mb-2">{{ approved_count|default(0) }}</div>
+                    <div class="text-white/80 text-lg">معتمدة</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-yellow-300 mb-2">{{ pending_count|default(0) }}</div>
+                    <div class="text-white/80 text-lg">معلقة</div>
+                </div>
+                <div class="bg-white/15 backdrop-blur-xl rounded-3xl p-8 border border-white/30 shadow-2xl hover:shadow-3xl transition-all">
+                    <div class="text-4xl font-bold text-red-300 mb-2">{{ rejected_count|default(0) }}</div>
+                    <div class="text-white/80 text-lg">مرفوضة</div>
+                </div>
+            </div>
+
+            <!-- Upload Button & Filter -->
+            <div class="flex items-center justify-between mb-12">
+<a href="{{ url_for('upload_page', dept='الإنشائي', subsection='qetaa5') }}" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-12 py-5 rounded-3xl font-bold shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all text-xl">
+    <i class="bi bi-cloud-upload mr-3"></i>رفع ملف جديد لقطعة 5
+</a>
+                <div class="flex space-x-4 space-x-reverse">
+                    <select class="p-4 rounded-3xl bg-white/20 border border-white/30 text-white font-semibold min-w-[200px] focus:ring-4 focus:ring-emerald-500/30">
+                        <option>فلترة الحالة</option>
+                        <option>الكل</option>
+                        <option>معتمد</option>
+                        <option>معلق</option>
+                        <option>مرفوض</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Files Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                {% for file in qetaa5_files %}
+                <div class="group bg-white/20 backdrop-blur-xl rounded-3xl p-6 border border-white/30 hover:bg-white/30 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 file-card">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-4 py-2 rounded-2xl text-sm font-bold bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg">قطعة 5</span>
+                        <div class="flex space-x-1 space-x-reverse">
+                            <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-3 bg-blue-500/50 hover:bg-blue-500 rounded-2xl text-white transition-all group-hover:scale-110" target="_blank" title="تنزيل">
+                                <i class="bi bi-download"></i>
+                            </a>
+                            <a href="/status/{{ file.id }}/approved" class="p-3 bg-emerald-500/50 hover:bg-emerald-500 rounded-2xl text-white transition-all group-hover:scale-110" title="اعتماد">
+                                <i class="bi bi-check-circle"></i>
+                            </a>
+                            <a href="/status/{{ file.id }}/rejected" class="p-3 bg-red-500/50 hover:bg-red-500 rounded-2xl text-white transition-all group-hover:scale-110" title="رفض">
+                                <i class="bi bi-x-circle"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <h4 class="font-bold text-white text-lg truncate mb-2">{{ file.filename }}</h4>
+                        <p class="text-white/70 text-sm">{{ file.upload_date.strftime('%Y-%m-%d %H:%M') }}</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="px-4 py-2 rounded-2xl text-sm font-bold shadow-lg {% if file.status == 'approved' %}bg-emerald-500{% elif file.status == 'rejected' %}bg-red-500{% else %}bg-yellow-500{% endif %} text-white">
+                            {{ {'pending': 'معلق', 'approved': '✅ معتمد', 'rejected': '❌ مرفوض'}[file.status] }}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Empty State -->
+            {% if not qetaa5_files %}
+            <div class="text-center py-32">
+                <i class="bi bi-folder-x text-9xl text-white/20 mb-8"></i>
+                <h3 class="text-4xl font-bold text-white/70 mb-4">لا توجد مستندات في قطعة 5</h3>
+                <p class="text-white/50 text-xl mb-8">ابدأ برفع الملفات الأولى لهذا القسم الفرعي</p>
+                <a href="{{ url_for('upload_page') }}?dept=الإنشائي&sub=qetaa5" class="inline-flex items-center bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-16 py-6 rounded-3xl font-bold shadow-2xl hover:shadow-3xl hover:-translate-y-1 transition-all text-xl">
+                    <i class="bi bi-cloud-upload mr-3 text-2xl"></i>رفع أول ملف
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('new_file', function(data) {
+            location.reload();
+        });
+    </script>
+</body>
+</html>

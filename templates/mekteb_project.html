@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}" lang="{% if lang == 'en' %}en{% else %}ar{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>مشروع {{ project_name }} - المكتب الفني</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/10 backdrop-blur-xl shadow-2xl z-50 border-b border-white/20">
+        <div class="container mx-auto px-4 py-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <a href="{{ url_for('mekteb') }}" class="text-lg font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent flex items-center">
+                        <i class="bi bi-arrow-right text-xl mr-2"></i>المكتب الفني
+                    </a>
+                </div>
+                <div class="flex bg-white/20 backdrop-blur-sm rounded-lg border border-white/20 overflow-hidden">
+                    <a href="{{ url_for('set_language', lang='ar') }}" class="px-3 py-1.5 text-white font-semibold hover:bg-white/30 transition-all text-sm {% if lang == 'ar' %}bg-white/40 font-bold{% endif %}">العربية</a>
+                    <div class="w-px bg-white/20"></div>
+                    <a href="{{ url_for('set_language', lang='en') }}" class="px-3 py-1.5 text-white font-semibold hover:bg-white/30 transition-all text-sm {% if lang == 'en' %}bg-white/40 font-bold{% endif %}">English</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 px-6" style="min-height: calc(100vh - 6rem);">
+        <header class="mb-8">
+            <div class="flex items-center space-x-3 space-x-reverse mb-4">
+                <div class="w-16 h-16 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl shadow-xl flex items-center justify-center">
+                    <i class="bi bi-buildings text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-500 bg-clip-text text-transparent mb-1">مشروع {{ project_name }}</h1>
+                    <p class="text-white/80 text-sm">المكتب الفني - اختر القسم الفرعي</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sub-departments Cards -->
+        <section class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <a href="{{ url_for('mekteb_project', project_name=project_name, sub='معماري') }}" class="bg-gradient-to-br from-emerald-500/20 to-teal-600/20 backdrop-blur-xl rounded-2xl p-5 border border-emerald-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-bricks text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">المعماري</h3>
+                </div>
+                <p class="text-white/80 text-sm">ملفات القسم المعماري</p>
+            </a>
+            <a href="{{ url_for('mekteb_project', project_name=project_name, sub='انشائي') }}" class="bg-gradient-to-br from-blue-500/20 to-indigo-600/20 backdrop-blur-xl rounded-2xl p-5 border border-blue-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-building text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">الإنشائي</h3>
+                </div>
+                <p class="text-white/80 text-sm">ملفات القسم الإنشائي</p>
+            </a>
+            <a href="{{ url_for('mekteb_project', project_name=project_name, sub='كهرباء') }}" class="bg-gradient-to-br from-orange-500/20 to-red-600/20 backdrop-blur-xl rounded-2xl p-5 border border-orange-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-lightning-charge text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">الكهرباء</h3>
+                </div>
+                <p class="text-white/80 text-sm">ملفات قسم الكهرباء</p>
+            </a>
+            <a href="{{ url_for('mekteb_project', project_name=project_name, sub='ميكانيكا') }}" class="bg-gradient-to-br from-purple-500/20 to-pink-600/20 backdrop-blur-xl rounded-2xl p-5 border border-purple-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-gear text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">الميكانيكا</h3>
+                </div>
+                <p class="text-white/80 text-sm">ملفات قسم الميكانيكا</p>
+            </a>
+        </section>
+
+        <!-- Stats -->
+        <section class="bg-white/20 backdrop-blur-xl rounded-2xl p-4 border border-white/30 shadow-xl text-center mb-8">
+            <h3 class="text-lg font-bold text-white mb-3">إحصائيات مشروع {{ project_name }}</h3>
+            <div class="grid grid-cols-4 gap-4">
+                <div>
+                    <div class="text-2xl font-bold text-blue-300">{{ files|length }}</div>
+                    <div class="text-xs text-white/70">إجمالي الملفات</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-green-300">{{ files|selectattr('status', 'equalto', 'approved')|list|length }}</div>
+                    <div class="text-xs text-white/70">معتمدة</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-yellow-300">{{ files|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+                    <div class="text-xs text-white/70">معلقة</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-red-300">{{ files|selectattr('status', 'equalto', 'rejected')|list|length }}</div>
+                    <div class="text-xs text-white/70">مرفوضة</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files Table -->
+        <section class="bg-white/10 backdrop-blur-xl rounded-2xl p-5 border border-white/20 shadow-xl print-section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white">
+                    {% if subsection != 'general' %}
+                    ملفات {{ subsection }} - {{ project_name }}
+                    {% else %}
+                    جميع ملفات {{ project_name }}
+                    {% endif %}
+                </h2>
+                <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection=project_name + '-' + (subsection if subsection != 'general' else 'معماري')) }}" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-2 rounded-xl font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm">
+                    <i class="bi bi-plus-circle mr-1"></i>رفع ملف
+                </a>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-white/20">
+                <table class="w-full text-white text-sm bg-white/5">
+                    <thead>
+                        <tr class="border-b-2 border-white/20 bg-white/10 backdrop-blur-sm">
+                            <th class="p-4 text-right font-bold rounded-tr-xl">القسم الفرعي</th>
+                            <th class="p-4 text-right font-bold">الملف</th>
+                            <th class="p-4 text-right font-bold">التاريخ</th>
+                            <th class="p-4 text-right font-bold">الحالة</th>
+                            <th class="p-4 text-right font-bold rounded-tl-xl">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for file in files %}
+                        <tr class="border-b border-white/10 hover:bg-white/20 transition-all backdrop-blur-sm">
+                            <td class="p-4 font-semibold">{{ file.subsection or 'عام' }}</td>
+                            <td class="p-4 font-medium truncate max-w-xs">{{ file.filename }}</td>
+                            <td class="p-4 text-xs">{{ file.upload_date.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-bold shadow inline-block {% if file.status == 'approved' %}bg-emerald-500{% elif file.status == 'rejected' %}bg-red-500{% else %}bg-yellow-500{% endif %} text-white">
+                                    {{ {'pending': 'معلق', 'approved': '✅ معتمد', 'rejected': '❌ مرفوض'}[file.status] }}
+                                </span>
+                            </td>
+                            <td class="p-4">
+                                <div class="flex space-x-2 space-x-reverse">
+                                    <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-2 bg-blue-500/60 hover:bg-blue-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" target="_blank" title="عرض / تحميل">
+                                        <i class="bi bi-box-arrow-down text-sm"></i>
+                                    </a>
+                                    {% if file.status != 'approved' %}
+                                    <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/60 hover:bg-emerald-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="اعتماد">
+                                        <i class="bi bi-check-lg text-sm"></i>
+                                    </a>
+                                    {% endif %}
+                                    {% if file.status != 'rejected' %}
+                                    <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500/60 hover:bg-red-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="رفض">
+                                        <i class="bi bi-x-lg text-sm"></i>
+                                    </a>
+                                    {% endif %}
+
+                                    {% if current_user.role in ['admin','users_manager'] %}
+                                    <form method="post" action="{{ url_for('delete_file', file_id=file.id) }}" onsubmit="return confirm('حذف الملف؟');" class="inline">
+                                        <button type="submit" class="p-2 bg-red-500/20 hover:bg-red-500/30 rounded-xl text-red-200 transition-all text-white shadow hover:shadow-md hover:scale-105" title="حذف">
+                                            <i class="bi bi-trash-fill text-sm"></i>
+                                        </button>
+                                    </form>
+                                    {% endif %}
+
+                                </div>
+                            </td>
+
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="p-12 text-center">
+                                <i class="bi bi-folder-x text-6xl text-white/30 mb-4"></i>
+                                <h3 class="text-xl font-bold text-white/70 mb-2">لا توجد مستندات</h3>
+                                <p class="text-white/50 text-sm">ابدأ برفع الملفات لمشروع {{ project_name }}</p>
+                                <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection=project_name + '-معماري') }}" class="mt-4 inline-block bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-8 py-2 rounded-xl font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm">
+                                    <i class="bi bi-cloud-upload mr-1"></i>رفع ملف
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('new_file', function(data) {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
+

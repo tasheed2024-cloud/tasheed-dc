@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}" lang="{% if lang == 'en' %}en{% else %}ar{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ _('enshaei') }} - Tasheed DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/10 backdrop-blur-xl shadow-2xl z-50 border-b border-white/20">
+        <div class="container mx-auto px-4 py-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <a href="{{ url_for('admin_depts') }}" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold px-4 py-1.5 rounded-lg shadow hover:shadow-md transition-all text-sm">
+                        <i class="bi bi-building-add mr-1"></i>{{ _('manage_depts') }}
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="text-lg font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent flex items-center">
+                        <i class="bi bi-arrow-right text-xl mr-2"></i>{{ _('back_dashboard2') }}
+                    </a>
+                </div>
+                <!-- Language Switcher -->
+                <div class="flex bg-white/20 backdrop-blur-sm rounded-lg border border-white/20 overflow-hidden">
+                    <a href="{{ url_for('set_language', lang='ar') }}" class="px-3 py-1.5 text-white font-semibold hover:bg-white/30 transition-all text-sm {% if lang == 'ar' %}bg-white/40 font-bold{% endif %}">العربية</a>
+                    <div class="w-px bg-white/20"></div>
+                    <a href="{{ url_for('set_language', lang='en') }}" class="px-3 py-1.5 text-white font-semibold hover:bg-white/30 transition-all text-sm {% if lang == 'en' %}bg-white/40 font-bold{% endif %}">English</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar for Sub-sections -->
+    <aside class="fixed left-4 top-20 w-64 bg-white/20 backdrop-blur-2xl rounded-2xl shadow-2xl p-4 border border-white/30 z-40 h-fit max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <h2 class="text-lg font-bold text-white mb-4 flex items-center">
+            <i class="bi bi-building-gear text-xl mr-2 text-indigo-300"></i>{{ _('enshaei') }} - {{ _('sub_depts') }}
+        </h2>
+        <nav class="space-y-2">
+            <a href="{{ url_for('upload_page', dept='الإنشائي', subsection='general') }}" class="group flex items-center p-3 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/50 border border-indigo-400/50 text-white font-semibold text-sm transition-all hover:shadow-lg hover:-translate-x-1">
+                <i class="bi bi-cloud-upload text-lg mr-2 group-hover:scale-110 transition-transform"></i>
+                {{ _('upload_files') }}
+            </a>
+            <a href="{{ url_for('dept_page', dept='الإنشائي', sub='dependencies') }}" class="group flex items-center p-3 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/50 border border-emerald-400/50 text-white font-semibold text-sm transition-all hover:shadow-lg hover:-translate-x-1">
+                <i class="bi bi-check-circle text-lg mr-2 group-hover:scale-110 transition-transform text-emerald-200"></i>
+                {{ _('dependencies') }}
+            </a>
+            <a href="{{ url_for('dept_page', dept='الإنشائي', sub='qetaa5') }}" class="group flex items-center p-3 rounded-xl bg-blue-500/30 hover:bg-blue-500/50 border border-blue-400/50 text-white font-semibold text-sm transition-all hover:shadow-lg hover:-translate-x-1">
+                <i class="bi bi-grid text-lg mr-2 group-hover:scale-110 transition-transform"></i>
+                {{ _('piece5') }}
+            </a>
+            <a href="{{ url_for('dept_page', dept='الإنشائي', sub='qetaa6') }}" class="group flex items-center p-3 rounded-xl bg-orange-500/30 hover:bg-orange-500/50 border border-orange-400/50 text-white font-semibold text-sm transition-all hover:shadow-lg hover:-translate-x-1">
+                <i class="bi bi-grid text-lg mr-2 group-hover:scale-110 transition-transform"></i>
+                {{ _('piece6') }}
+            </a>
+            <a href="{{ url_for('dept_page', dept='الإنشائي', sub='qetaa23') }}" class="group flex items-center p-3 rounded-xl bg-purple-500/30 hover:bg-purple-500/50 border border-purple-400/50 text-white font-semibold text-sm transition-all hover:shadow-lg hover:-translate-x-1">
+                <i class="bi bi-grid text-lg mr-2 group-hover:scale-110 transition-transform"></i>
+                {{ _('piece23') }}
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ml-72 pt-24 px-6" style="min-height: calc(100vh - 6rem);">
+        <header class="mb-8">
+            <div class="flex items-center space-x-3 space-x-reverse mb-4">
+                <div class="w-16 h-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl shadow-xl flex items-center justify-center">
+                    <i class="bi bi-building text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent mb-1">{{ _('enshaei') }}</h1>
+                    <p class="text-white/80 text-sm">{{ _('document_coordinator') }}</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Stats -->
+        <section class="grid lg:grid-cols-5 gap-4 mb-8">
+            <div class="col-span-1 lg:col-span-5 bg-white/20 backdrop-blur-xl rounded-2xl p-4 border border-white/30 shadow-xl text-center">
+                <h3 class="text-lg font-bold text-white mb-3">{{ _('current_stats') }}</h3>
+                <div class="grid grid-cols-4 gap-4">
+                    <div>
+                        <div class="text-2xl font-bold text-blue-300">{{ files|length }}</div>
+                        <div class="text-xs text-white/70">{{ _('total') }}</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-green-300">{{ files|selectattr('status', 'equalto', 'approved')|list|length }}</div>
+                        <div class="text-xs text-white/70">{{ _('approved') }}</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-yellow-300">{{ files|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+                        <div class="text-xs text-white/70">{{ _('pending') }}</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-red-300">{{ files|selectattr('status', 'equalto', 'rejected')|list|length }}</div>
+                        <div class="text-xs text-white/70">{{ _('rejected') }}</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Files Table -->
+        <section class="bg-white/10 backdrop-blur-xl rounded-2xl p-5 border border-white/20 shadow-xl print-section">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-white">{{ _('documents') }}</h2>
+<a href="{{ url_for('upload_page', dept='الإنشائي', subsection='general') }}" class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-6 py-2 rounded-xl font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm">
+                    <i class="bi bi-plus-circle mr-1"></i>{{ _('upload_file') }}
+                </a>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-white/20">
+                <table class="w-full text-white text-sm bg-white/5">
+                    <thead>
+                        <tr class="border-b-2 border-white/20 bg-white/10 backdrop-blur-sm">
+                            <th class="p-4 text-right font-bold rounded-tr-xl">{{ _('sub_section') }}</th>
+                            <th class="p-4 text-right font-bold">{{ _('file') }}</th>
+                            <th class="p-4 text-right font-bold">{{ _('date') }}</th>
+                            <th class="p-4 text-right font-bold">{{ _('status') }}</th>
+                            <th class="p-4 text-right font-bold rounded-tl-xl">{{ _('actions_label') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for file in files %}
+                        <tr class="border-b border-white/10 hover:bg-white/20 transition-all backdrop-blur-sm">
+                            <td class="p-4 font-semibold">{{ _('enshaei') }}</td>
+                            <td class="p-4 font-medium truncate max-w-xs">{{ file.filename }}</td>
+                            <td class="p-4 text-xs">{{ file.upload_date.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>
+                                <span class="px-3 py-1.5 rounded-xl text-xs font-bold shadow inline-block {% if file.status == 'approved' %}bg-emerald-500{% elif file.status == 'rejected' %}bg-red-500{% else %}bg-yellow-500{% endif %} text-white">
+                                    {{ {'pending': _('pending'), 'approved': '✅ ' + _('approved'), 'rejected': '❌ ' + _('rejected')}[file.status] }}
+                                </span>
+                            </td>
+                            <td class="p-4">
+                                <div class="flex space-x-2 space-x-reverse">
+                                    <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-2 bg-blue-500/60 hover:bg-blue-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" target="_blank" title="{{ _('view') }}/{{ _('download') }}">
+                                        <i class="bi bi-box-arrow-down text-sm"></i>
+                                    </a>
+                                    {% if file.status != 'approved' %}
+                                    <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/60 hover:bg-emerald-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="{{ _('approve') }}">
+                                        <i class="bi bi-check-lg text-sm"></i>
+                                    </a>
+                                    {% endif %}
+                                    {% if file.status != 'rejected' %}
+                                    <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500/60 hover:bg-red-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="{{ _('rejected') }}">
+                                        <i class="bi bi-x-lg text-sm"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="p-12 text-center">
+                                <i class="bi bi-folder-x text-6xl text-white/30 mb-4"></i>
+                                <h3 class="text-xl font-bold text-white/70 mb-2">{{ _('no_documents') }}</h3>
+                                <p class="text-white/50 text-sm">{{ _('start_upload') }}</p>
+<a href="{{ url_for('upload_page', dept='الإنشائي', subsection='general') }}" class="mt-4 inline-block bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-8 py-2 rounded-xl font-bold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all text-sm">
+                                    <i class="bi bi-cloud-upload mr-1"></i>{{ _('upload_file') }}
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="grid md:grid-cols-3 gap-4 mt-8 mb-8">
+            <div class="bg-gradient-to-r from-indigo-500/20 to-purple-500/20 backdrop-blur-xl rounded-2xl p-5 border border-indigo-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-indigo-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-graph-up text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">{{ _('reports') }}</h3>
+                </div>
+                <p class="text-white/80 text-sm mb-3">{{ _('export_pdf') }}</p>
+                <a href="javascript:void(0)" onclick="window.print()" class="bg-white/20 px-4 py-2 rounded-xl font-semibold text-white hover:bg-white/30 transition-all text-sm cursor-pointer">{{ _('export_pdf') }}</a>
+            </div>
+            <div class="bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-xl rounded-2xl p-5 border border-emerald-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-printer text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">{{ _('print') }}</h3>
+                </div>
+                <p class="text-white/80 text-sm mb-3">{{ _('print_all') }}</p>
+                <a href="javascript:void(0)" onclick="window.print()" class="bg-white/20 px-4 py-2 rounded-xl font-semibold text-white hover:bg-white/30 transition-all text-sm cursor-pointer">{{ _('print_all') }}</a>
+            </div>
+            <div class="bg-gradient-to-r from-orange-500/20 to-red-500/20 backdrop-blur-xl rounded-2xl p-5 border border-orange-400/30 hover:shadow-xl hover:-translate-y-1 transition-all group">
+                <div class="flex items-center mb-3">
+                    <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center mr-3 group-hover:scale-110 transition-transform">
+                        <i class="bi bi-download text-lg text-white"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">{{ _('backup') }}</h3>
+                </div>
+                <p class="text-white/80 text-sm mb-3">{{ _('download_zip') }}</p>
+                <a href="#" class="bg-white/20 px-4 py-2 rounded-xl font-semibold text-white hover:bg-white/30 transition-all text-sm">{{ _('download_zip') }}</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('new_file', function(data) {
+            location.reload();
+        });
+    </script>
+</body>
+</html>
+

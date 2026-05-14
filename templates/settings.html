@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}" lang="{% if lang == 'en' %}en{% else %}ar{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ _('settings') }} - Tasheed DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="fixed top-0 w-full glass z-50 shadow-lg border-b">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a class="text-2xl font-bold primary flex items-center" href="{{ url_for('dashboard') }}">
+                    <i class="bi bi-house-door mr-2"></i>{{ _('dashboard') }}
+                </a>
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <div class="flex glass rounded-xl overflow-hidden">
+                        <a href="{{ url_for('set_language', lang='ar') }}" class="px-4 py-2 font-semibold {% if lang == 'ar' %}primary{% endif %}">العربية</a>
+                        <div class="w-px bg-white/20 mx-1"></div>
+                        <a href="{{ url_for('set_language', lang='en') }}" class="px-4 py-2 font-semibold {% if lang == 'en' %}primary{% endif %}">English</a>
+                    </div>
+                    <select id="theme-select" class="glass border px-4 py-2 rounded-lg font-semibold text-sm focus:ring-2 focus:ring-primary/50">
+                        <option value="light">☀️ Light</option>
+                        <option value="dark">🌙 Dark</option>
+                        <option value="blue">🔵 Blue</option>
+                        <option value="purple">🟣 Purple</option>
+                        <option value="green">🟢 Green</option>
+                        <option value="gradient">🌈 Gradient</option>
+                        <option value="rainbow">✨ Rainbow</option>
+                        <option value="cyberpunk">⚡️ Cyberpunk</option>
+                        <option value="neon">🌃 Neon</option>
+                        <option value="retro">📼 Retro</option>
+                        <option value="minimal">✨ Minimal</option>
+                        <option value="glassmorphism">🧊 Glass</option>
+                    </select>
+                    <a href="{{ url_for('logout') }}" class="secondary px-6 py-2 rounded-xl font-bold text-sm shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all">{{ _('logout') }}</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 px-8 py-12 min-h-screen">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-bold primary mb-12 text-center drop-shadow-2xl">{{ _('settings') }}</h1>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Theme Preview Cards -->
+                <div class="glass-card p-6 rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-300 group">
+                    <h3 class="text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">Light</h3>
+                    <div class="w-full h-32 bg-gradient-to-br from-white to-slate-100 rounded-2xl mb-4 shadow-inner"></div>
+                    <button onclick="setTheme('light')" class="w-full primary py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">تطبيق</button>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-2xl hover:shadow-3xl transition-all group [theme='dark'] opacity-50 group-hover:opacity-100">
+                    <h3 class="text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">Dark</h3>
+                    <div class="w-full h-32 bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl mb-4 shadow-inner"></div>
+                    <button onclick="setTheme('dark')" class="w-full primary py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">تطبيق</button>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-2xl hover:shadow-3xl transition-all group [theme='blue'] opacity-50 group-hover:opacity-100">
+                    <h3 class="text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">Blue</h3>
+                    <div class="w-full h-32 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl mb-4 shadow-inner"></div>
+                    <button onclick="setTheme('blue')" class="w-full primary py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">تطبيق</button>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-2xl hover:shadow-3xl transition-all group [theme='purple'] opacity-50 group-hover:opacity-100">
+                    <h3 class="text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">Purple</h3>
+                    <div class="w-full h-32 bg-gradient-to-br from-purple-500 to-purple-700 rounded-2xl mb-4 shadow-inner"></div>
+                    <button onclick="setTheme('purple')" class="w-full primary py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">تطبيق</button>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-2xl hover:shadow-3xl transition-all group [theme='green'] opacity-50 group-hover:opacity-100">
+                    <h3 class="text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">Green</h3>
+                    <div class="w-full h-32 bg-gradient-to-br from-emerald-500 to-emerald-700 rounded-2xl mb-4 shadow-inner"></div>
+                    <button onclick="setTheme('green')" class="w-full primary py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">تطبيق</button>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl shadow-2xl hover:shadow-3xl transition-all group [theme='gradient'] opacity-50 group-hover:opacity-100">
+                    <h3 class="text-2xl font-bold mb-4 group-hover:scale-105 transition-transform">Gradient</h3>
+                    <div class="w-full h-32 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl mb-4 shadow-inner"></div>
+                    <button onclick="setTheme('gradient')" class="w-full primary py-3 rounded-xl font-bold shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all">تطبيق</button>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="{{ url_for('dashboard') }}" class="primary px-8 py-4 rounded-2xl font-bold text-xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all inline-block">
+                    <i class="bi bi-arrow-left mr-2"></i>{{ _('back_to_dashboard') }}
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function setTheme(theme) {
+            document.documentElement.setAttribute('theme', theme);
+            localStorage.setItem('theme', theme);
+            // Preview effect
+            document.querySelectorAll('.glass-card').forEach(card => card.classList.remove('opacity-100'));
+            event.target.closest('.glass-card').classList.add('opacity-100');
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('theme', savedTheme);
+        });
+    </script>
+</body>
+</html>
+

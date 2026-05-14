@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>الإنشائي - تشييد DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-lg z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <button id="sidebar-toggle" class="text-white p-2 rounded-lg hover:bg-white/20 mr-4 lg:hidden">
+                    <i class="bi bi-list text-xl"></i>
+                </button>
+                <a href="{{ url_for('dashboard') }}" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent flex items-center">
+                    <i class="bi bi-arrow-left text-2xl mr-3"></i>لوحة التحكم
+                </a>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="{{ url_for('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-semibold px-4 py-2 rounded-lg transition-all">لوحة التحكم</a>
+                    <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">خروج</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-28 px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-center mb-12">
+                <h1 class="text-4xl font-bold text-white drop-shadow-lg flex items-center">
+                    <i class="bi bi-building-gear text-4xl mr-4 text-indigo-400"></i>قسم الإنشائي
+                </h1>
+            </div>
+
+            <!-- Subsections Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <a href="{{ url_for('upload_page') }}?dept=الإنشائي" class="group bg-gradient-to-br from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 text-center h-48 flex flex-col items-center justify-center">
+                    <i class="bi bi-cloud-upload-fill text-5xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-2xl font-bold mb-2">رفع الملفات</h3>
+                    <p class="opacity-90">رفع مستندات جديدة للقسم</p>
+                </a>
+
+                <a href="?sub=الاعتمادات&dept=الإنشائي" class="group bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 text-center h-48 flex flex-col items-center justify-center">
+                    <i class="bi bi-check-circle-fill text-5xl mb-6 group-hover:scale-110 transition-transform text-emerald-200"></i>
+                    <h3 class="text-2xl font-bold mb-2">الاعتمادات</h3>
+                    <p class="opacity-90">عرض المستندات المعتمدة</p>
+                </a>
+
+                <a href="?sub=قطعة 5&dept=الإنشائي" class="group bg-gradient-to-br from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 text-center h-48 flex flex-col items-center justify-center">
+                    <i class="bi bi-grid-3x3-gap-fill text-5xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-2xl font-bold mb-2">قطعة 5</h3>
+                    <p class="opacity-90">مستندات وقطعة 5</p>
+                </a>
+
+                <a href="?sub=قطعة 6&dept=الإنشائي" class="group bg-gradient-to-br from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 text-center h-48 flex flex-col items-center justify-center">
+                    <i class="bi bi-grid-3x3-gap-fill text-5xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-2xl font-bold mb-2">قطعة 6</h3>
+                    <p class="opacity-90">مستندات وقطعة 6</p>
+                </a>
+
+                <a href="?sub=قطعة 23&dept=الإنشائي" class="group bg-gradient-to-br from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 text-center h-48 flex flex-col items-center justify-center">
+                    <i class="bi bi-grid-3x3-gap-fill text-5xl mb-6 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-2xl font-bold mb-2">قطعة 23</h3>
+                    <p class="opacity-90">مستندات وقطعة 23</p>
+                </a>
+            </div>
+
+            <!-- Files Table for Enshaei -->
+            <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/20 shadow-2xl">
+                <h2 class="text-3xl font-bold text-white mb-8">مستندات الإنشائي</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-white">
+                        <thead>
+                            <tr class="border-b border-white/20">
+                                <th class="p-4 text-right font-bold">القطعة/النوع</th>
+                                <th class="p-4 text-right font-bold">اسم الملف</th>
+                                <th class="p-4 text-right font-bold">التاريخ</th>
+                                <th class="p-4 text-right font-bold">الحالة</th>
+                                <th class="p-4 text-right font-bold">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Will be populated dynamically or from sub-filter -->
+                            <tr class="border-b border-white/10 hover:bg-white/10 transition-all">
+                                <td class="p-4">قطعة 5</td>
+                                <td class="p-4">عقد XYZ.pdf</td>
+                                <td class="p-4">2026-04-18</td>
+                                <td><span class="px-3 py-1 rounded-full text-xs bg-yellow-500 text-white font-bold">معلق</span></td>
+                                <td class="p-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <a href="#" class="p-2 text-blue-400 hover:text-blue-200"><i class="bi bi-eye"></i></a>
+                                        <a href="#" class="p-2 text-emerald-400 hover:text-emerald-200"><i class="bi bi-check-circle"></i></a>
+                                        <a href="#" class="p-2 text-red-400 hover:text-red-200"><i class="bi bi-x-circle"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>  
+

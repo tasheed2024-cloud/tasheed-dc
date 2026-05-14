@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+
+* {
+    font-family: 'Cairo', sans-serif;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(127,29,29,0.4), rgba(0,0,0,0.8));
+    z-index: -1;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Base */
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-hover {
+    transition: all 0.3s ease;
+}
+
+.glass-hover:hover {
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    transform: translateY(-3px);
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Sidebar */
+.sidebar-transition {
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+    #sidebar {
+        transform: translateX(100%);
+    }
+    #sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+/* Main Content */
+#main-content.expanded {
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+}
+
+/* Form Controls */
+.glass-input {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+    backdrop-filter: blur(10px);
+}
+
+.glass-input:focus {
+    outline: none;
+    border-color: rgba(59, 130, 246, 0.5) !important;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Select Options */
+select option {
+    background-color: #1e293b !important;
+    color: white !important;
+}
+
+/* ============================================
+   LTR (English) Layout Fixes
+   ============================================ */
+
+[dir="ltr"] #sidebar {
+    left: 1rem !important;
+    right: auto !important;
+    margin-left: 0 !important;
+    margin-right: 1rem !important;
+}
+
+[dir="ltr"] #main-content {
+    margin-left: 15rem !important;
+    margin-right: 0 !important;
+}
+
+[dir="ltr"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 0 !important;
+}
+
+[dir="ltr"] .mr-1 { margin-right: 0.25rem !important; margin-left: 0 !important; }
+[dir="ltr"] .mr-2 { margin-right: 0.5rem !important; margin-left: 0 !important; }
+[dir="ltr"] .mr-3 { margin-right: 0.75rem !important; margin-left: 0 !important; }
+[dir="ltr"] .mr-4 { margin-right: 1rem !important; margin-left: 0 !important; }
+[dir="ltr"] .mr-6 { margin-right: 1.5rem !important; margin-left: 0 !important; }
+
+[dir="ltr"] .ml-1 { margin-left: 0.25rem !important; margin-right: 0 !important; }
+[dir="ltr"] .ml-2 { margin-left: 0.5rem !important; margin-right: 0 !important; }
+[dir="ltr"] .ml-3 { margin-left: 0.75rem !important; margin-right: 0 !important; }
+[dir="ltr"] .ml-4 { margin-left: 1rem !important; margin-right: 0 !important; }
+[dir="ltr"] .ml-auto { margin-left: auto !important; margin-right: 0 !important; }
+
+[dir="ltr"] .pr-4 { padding-right: 1rem !important; padding-left: 0 !important; }
+[dir="ltr"] .pr-12 { padding-right: 3rem !important; padding-left: 0 !important; }
+[dir="ltr"] .pl-4 { padding-left: 1rem !important; padding-right: 0 !important; }
+[dir="ltr"] .pl-2 { padding-left: 0.5rem !important; padding-right: 0 !important; }
+
+[dir="ltr"] .text-right { text-align: left !important; }
+[dir="ltr"] th,
+[dir="ltr"] td { text-align: left !important; }
+
+[dir="ltr"] .rounded-tr-2xl { border-top-right-radius: 0 !important; border-top-left-radius: 1rem !important; }
+[dir="ltr"] .rounded-tl-2xl { border-top-left-radius: 0 !important; border-top-right-radius: 1rem !important; }
+[dir="ltr"] .rounded-tr-xl { border-top-right-radius: 0 !important; border-top-left-radius: 0.75rem !important; }
+[dir="ltr"] .rounded-tl-xl { border-top-left-radius: 0 !important; border-top-right-radius: 0.75rem !important; }
+
+[dir="ltr"] .bi-arrow-right::before { content: "\f12f"; } /* bi-arrow-left */
+[dir="ltr"] .bi-arrow-left::before { content: "\f138"; } /* bi-arrow-right */
+
+/* ============================================
+   Login Page Red/Gray Theme
+   ============================================ */
+
+.bg-buildings {
+    background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.glass-card-red {
+    background: rgba(20, 20, 25, 0.75);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(220, 38, 38, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 30px rgba(220, 38, 38, 0.1);
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .print-section, .print-section * {
+        visibility: visible;
+    }
+    .print-section {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
+
+

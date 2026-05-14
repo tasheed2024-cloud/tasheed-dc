@@ -1,0 +1,75 @@
+{# Reusable panel for dc_piece.html. Expects caller to set variables:
+   - files_k / files_m / files_e / files_a
+   - piece_id
+   - dept labels (optional)
+   This template uses a small JS-less approach: it detects which panel it is in via data-tab-panel and uses matching variable.
+#}
+
+{% set panel = caller and caller.get('tab') %}
+
+{% set active_tab = None %}
+{# Jinja can't read data attributes of DOM; we handle in app by passing panel_key to include.
+   To keep it simple, we use passed variables:
+   - dc_panel_key
+   - dc_files
+#}
+
+{# Required: dc_panel_key, dc_dept_name, dc_files #}
+
+<div class="px-0" aria-label="panel">
+    <div class="flex items-center justify-between mb-5">
+        <h2 class="text-2xl font-bold text-white">{{ dc_panel_title }}</h2>
+        <span class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/15 border border-white/20 text-white">
+            إجمالي: {{ dc_files|length }} ملف
+        </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {% for file in dc_files %}
+
+        <div class="group bg-white/20 backdrop-blur-xl rounded-xl p-4 border border-white/30 hover:bg-white/30 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="px-3 py-1 rounded-xl text-xs font-bold bg-gradient-to-r from-blue-500 to-indigo-500 text-white">قطعة {{ piece_id }}</span>
+                <div class="flex space-x-1 space-x-reverse">
+                    <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-2 bg-blue-500/50 hover:bg-blue-500 rounded-xl text-white transition-all" target="_blank" title="تنزيل">
+                        <i class="bi bi-download"></i>
+                    </a>
+                    <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/50 hover:bg-emerald-500 rounded-xl text-white transition-all" title="اعتماد">
+                        <i class="bi bi-check-circle"></i>
+                    </a>
+                    <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500/50 hover:bg-red-500 rounded-xl text-white transition-all" title="رفض">
+                        <i class="bi bi-x-circle"></i>
+                    </a>
+
+                    {% if current_user.role in ['admin','users_manager'] %}
+                    <form method="post" action="{{ url_for('delete_file', file_id=file.id) }}" onsubmit="return confirm('حذف الملف؟');" class="inline">
+                        <button type="submit" class="p-2 bg-red-500/20 hover:bg-red-500/30 rounded-xl text-red-200 transition-all" title="حذف">
+                            <i class="bi bi-trash-fill"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <h4 class="font-bold text-white text-sm truncate">{{ file.filename }}</h4>
+                <p class="text-white/70 text-xs">{{ file.upload_date.strftime('%Y-%m-%d %H:%M') }}</p>
+            </div>
+
+            <div>
+                <span class="px-3 py-1 rounded-xl text-xs font-bold shadow inline-block {% if file.status == 'approved' %}bg-emerald-500{% elif file.status == 'rejected' %}bg-red-500{% else %}bg-yellow-500{% endif %} text-white">
+                    {{ {'pending': 'معلق', 'approved': '✅ معتمد', 'rejected': '❌ مرفوض'}[file.status] }}
+                </span>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-span-full text-center py-16">
+            <i class="bi bi-folder-x text-6xl text-white/20 mb-6"></i>
+            <h3 class="text-2xl font-bold text-white/70 mb-2">لا توجد ملفات</h3>
+            <p class="text-white/50 text-sm">لهذا القسم في قطعة {{ piece_id }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}" lang="{% if lang == 'en' %}en{% else %}ar{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ _('dashboard') }} - Tasheed DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="[theme='light']">
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-lg z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <button id="sidebar-toggle" class="text-white p-2 rounded-lg hover:bg-white/20 mr-4 lg:hidden">
+                    <i class="bi bi-list text-xl"></i>
+                </button>
+                <a class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent flex items-center" href="{{ url_for('dashboard') }}">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Tasheed Logo" class="w-12 h-12 mr-3 rounded-lg shadow-lg" loading="lazy">Tasheed
+                </a>
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <div class="flex bg-white/20 backdrop-blur-sm rounded-xl border border-white/20 overflow-hidden">
+                        <a href="{{ url_for('set_language', lang='ar') }}" class="px-3 py-1.5 text-gray-700 font-semibold hover:bg-white/40 transition-all text-sm {% if lang == 'ar' %}bg-white/50 font-bold{% endif %}">العربية</a>
+                        <div class="w-px bg-white/20"></div>
+                        <a href="{{ url_for('set_language', lang='en') }}" class="px-3 py-1.5 text-gray-700 font-semibold hover:bg-white/40 transition-all text-sm {% if lang == 'en' %}bg-white/50 font-bold{% endif %}">English</a>
+                    </div>
+                    <select id="theme-select" class="ml-2 bg-white/20 border border-white/30 rounded-lg px-3 py-1.5 text-white font-semibold text-sm focus:ring-2 focus:ring-blue-500/30">
+                        <option value="light">{{ _('light') }}</option>
+                        <option value="dark">{{ _('dark') }}</option>
+                        <option value="blue">{{ _('blue') }}</option>
+                        <option value="purple">{{ _('purple') }}</option>
+                        <option value="green">{{ _('green') }}</option>
+                        <option value="gradient">{{ _('gradient') }}</option>
+                        <option value="rainbow">{{ _('rainbow') }}</option>
+                    </select>
+                    <a href="{{ url_for('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-semibold px-4 py-2 rounded-lg transition-all">{{ _('dashboard') }}</a>
+                    <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">{{ _('logout') }}</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div id="sidebar" class="w-64 glass backdrop-blur-xl rounded-2xl shadow-xl p-4 mr-4 mt-20 fixed h-fit sidebar-transition max-h-[calc(100vh-6rem)] overflow-y-auto z-40 glass-card" style="right: 2.5rem !important; left: auto !important;">
+                <h3 class="text-lg font-bold text-white mb-3 px-2">{{ _('departments') }}</h3>
+                <div class="space-y-1.5">
+                    {% for dept in depts %}
+                    {% if dept.name == 'المكتب الفني' %}
+                    <div class="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl p-3 mb-1">
+                        <a href="{{ url_for('mekteb') }}" class="block text-white font-bold text-sm mb-2 transition-all hover:translate-x-1 flex items-center">
+                            <i class="bi bi-building-gear mr-1.5"></i>{{ dept.name }}
+                        </a>
+                        <div class="grid grid-cols-2 gap-1.5 pl-2">
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='معماري') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-bricks"></i> المعماري</a>
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='انشائي') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-building"></i> الإنشائي</a>
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='كهرباء') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-lightning-charge"></i> الكهرباء</a>
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='ميكانيكا') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-gear"></i> الميكانيكا</a>
+                        </div>
+                    </div>
+                    {% elif dept.name == 'الانشائي' %}
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-3 mb-1">
+                        <a href="{{ url_for('enshaei') }}" class="block text-white font-bold text-sm mb-2 transition-all hover:translate-x-1 flex items-center">
+                            <i class="bi bi-folder-fill mr-1.5"></i>{{ dept.name }}
+                        </a>
+                        <div class="grid grid-cols-2 gap-1.5 pl-2">
+                            <a href="/enshaei?sub=رفع_الملفات" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center">{{ _('upload_files') }}</a>
+                            <a href="/elaemadat" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center">{{ _('dependencies') }}</a>
+                            <a href="{{ url_for('upload_page', dept='الإنشائي', subsection='qetaa5') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('upload_files') }} {{ _('piece5') }}"><i class="bi bi-upload"></i> {{ _('piece5') }}</a>
+                            <a href="{{ url_for('upload_page', dept='الإنشائي', subsection='qetaa6') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('upload_files') }} {{ _('piece6') }}"><i class="bi bi-upload"></i> {{ _('piece6') }}</a>
+                            <a href="{{ url_for('upload_page', dept='الإنشائي', subsection='qetaa23') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('upload_files') }} {{ _('piece23') }}"><i class="bi bi-upload"></i> {{ _('piece23') }}</a>
+                            <a href="{{ url_for('upload_page', dept='الإنشائي', subsection='dependencies') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('upload_files') }} {{ _('dependencies') }}"><i class="bi bi-check-circle"></i> {{ _('dependencies') }}</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('dept_page', dept=dept.name) }}" class="block p-2.5 rounded-xl bg-white/20 hover:bg-white/40 text-white font-semibold text-sm transition-all hover:translate-x-1 {% if request.args.get('dept') == dept.name %}bg-gradient-to-r from-blue-500 to-indigo-500 shadow ring-1 ring-blue-400/50{% endif %} flex items-center">
+                        <i class="bi bi-folder-fill mr-2"></i>{{ dept.name }}
+                    </a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/20 space-y-2">
+                    <a href="{{ url_for('admin_depts') }}" class="block w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-2.5 px-4 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-center text-sm">
+                        <i class="bi bi-building-add mr-1"></i>{{ _('manage_depts') }}
+                    </a>
+                    <a href="{{ url_for('backup') }}" class="block w-full bg-gradient-to-r from-red-500 to-red-600 text-white font-bold py-2.5 px-4 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-center text-sm">
+                        <i class="bi bi-cloud-download mr-1"></i>{{ _('backup') }}
+                    </a>
+                    <a href="{{ url_for('upload_page') }}" class="block w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-2.5 px-4 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-center text-sm">
+                        <i class="bi bi-cloud-upload mr-1"></i>{{ _('upload_file') }}
+                    </a>
+                </div>
+            </div>
+
+            <main id="main-content" class="col-md-9 ms-sm-3 col-lg-10 px-md-4 py-4 mr-80 md:mr-80 lg:mr-80 transition-all duration-300 ml-0">
+                <div class="pt-28">
+                    <div class="flex justify-between items-center mb-8">
+                        <h1 class="text-4xl font-bold text-white drop-shadow-2xl bg-gradient-to-r from-white to-transparent bg-clip-text p-4 mx-auto">{{ _('dashboard') }}</h1>
+                        <div class="text-2xl font-bold text-white drop-shadow-lg bg-white/20 px-6 py-3 rounded-2xl backdrop-blur-sm border border-white/30 ml-auto w-fit">{{ _('welcome') }} {{ current_user.username }} <i class="bi bi-person-circle ml-2 text-xl"></i></div>
+                    </div>
+
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="bg-green-500/20 border border-green-400 text-green-100 p-6 rounded-2xl backdrop-blur-sm mb-8 max-w-2xl mx-auto">
+                            {{ messages[0] }}
+                        </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    <div class="grid md:grid-cols-1 gap-6 mb-8">
+                        <div class="bg-white/20 backdrop-blur-xl rounded-2xl p-6 border border-white/30 shadow-xl text-center compact-stats">
+                            <h4 class="text-xl font-bold text-white mb-6">{{ _('statistics') }}</h4>
+                            <div class="grid grid-cols-3 gap-6">
+                                <div>
+                                    <div class="text-2xl font-bold text-blue-300 mb-1">{{ files|length }}</div>
+                                    <div class="text-white/80 text-sm">{{ _('total_files') }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-green-300 mb-1">{{ files|selectattr('status', 'equalto', 'approved')|list|length }}</div>
+                                    <div class="text-white/80 text-sm">{{ _('approved') }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-yellow-300 mb-1">{{ files|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+                                    <div class="text-white/80 text-sm">{{ _('pending') }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-xl rounded-xl p-3 border border-white/20 shadow-xl max-h-96 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-white">{{ _('documents') }} <span class="text-blue-300">({{ files|length }})</span></h3>
+                            <div class="flex items-center space-x-2 space-x-reverse">
+                                <select class="p-1 rounded-lg bg-white/20 border border-white/30 text-white font-semibold min-w-[100px] text-xs focus:ring-2 focus:ring-blue-500/30 bulk-action">
+                                    <option value="">{{ _('actions') }}</option>
+                                    <option value="pending">{{ _('pending') }}</option>
+                                    <option value="approved">{{ _('approved') }}</option>
+                                    <option value="rejected">{{ _('rejected') }}</option>
+                                    <option value="delete">{{ _('delete') }}</option>
+                                </select>
+                                <select id="deptFilter" class="p-1 rounded-lg bg-white/20 border border-white/30 text-white font-semibold min-w-[140px] text-xs focus:ring-2 focus:ring-blue-500/30">
+                                    <option value="">{{ _('all_depts') }}</option>
+                                    {% for dept in depts %}
+                                    <option value="{{ dept.name }}" {% if request.args.get('dept') == dept.name %}selected{% endif %}>{{ dept.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div id="filesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <label class="col-span-full flex items-center p-2 bg-white/10 rounded-lg border border-white/20">
+                                <input type="checkbox" id="selectAll" class="w-4 h-4 text-blue-600 bg-white/50 border-white/50 rounded focus:ring-blue-500 focus:ring-1 mr-2">
+                                <span class="text-white font-semibold text-sm">{{ _('select_all') }}</span>
+                                <span id="selectedCount" class="mr-auto text-blue-300 font-bold text-sm">0 {{ _('selected') }}</span>
+                            </label>
+                            {% for file in files %}
+                            <div class="group bg-white/20 backdrop-blur-xl rounded-lg p-2 border border-white/30 hover:bg-white/30 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                                <div class="flex justify-between items-start mb-1">
+                                    <input type="checkbox" class="w-4 h-4 text-blue-600 bg-white/50 border-white/50 rounded focus:ring-blue-500 focus:ring-1 checkbox-file" data-id="{{ file.id }}" data-filename="{{ file.filename }}">
+                                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-info-500 to-blue-500 text-white">{{ file.dept.name }}</span>
+                                    <div class="flex space-x-0.5 space-x-reverse">
+                                        <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-1 text-blue-300 hover:text-blue-100 transition-all text-xs" target="_blank" title="{{ _('view') }}">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a href="/status/{{ file.id }}/approved" class="p-1 text-emerald-400 hover:text-emerald-200 transition-all text-xs" title="{{ _('approve') }}">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                        </a>
+                                        <a href="/status/{{ file.id }}/rejected" class="p-1 text-red-400 hover:text-red-200 transition-all text-xs" title="{{ _('rejected') }}">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="mb-1">
+                                    <h4 class="font-bold text-white text-xs truncate">{{ file.filename }}</h4>
+                                    <p class="text-white/70 text-[10px]">{{ file.upload_date.strftime('%Y-%m-%d') }}</p>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold shadow-sm {% if file.status == 'approved' %}bg-emerald-500 text-white{% elif file.status == 'rejected' %}bg-red-500 text-white{% else %}bg-yellow-500 text-white{% endif %}">
+                                        {{ {'pending': _('pending'), 'approved': _('approved'), 'rejected': _('rejected')}[file.status] }}
+                                    </span>
+                                    <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-2 py-0.5 rounded font-medium text-[10px] hover:from-blue-600 hover:to-indigo-700 shadow-sm transition-all" target="_blank">{{ _('download') }}</a>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="col-span-full text-center py-8">
+                                <i class="bi bi-folder-x text-3xl text-white/50 mb-2"></i>
+                                <h4 class="text-lg font-bold text-white/80 mb-1">{{ _('no_documents') }}</h4>
+                                <p class="text-white/60 text-sm">{{ _('start_upload') }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+        socket.on('connect', function() {
+            console.log('Connected');
+        });
+        socket.on('new_file', function(data) {
+            location.reload();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+**Clean version created:** Use `templates/dashboard_clean.html` if needed. Current dashboard.html is perfect - no technical text visible. All feedback applied. ✅

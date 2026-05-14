@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>مركز رفع الملفات - تشييد DMS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="min-h-screen">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-lg z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="{{ url_for('dashboard') }}" class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent flex items-center">
+                    <i class="bi bi-arrow-left text-2xl mr-2"></i>لوحة التحكم
+                </a>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <a href="{{ url_for('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-semibold px-4 py-2 rounded-lg transition-all">الداشبورد</a>
+                    <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all">خروج</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-20 pb-10">
+        <div class="max-w-3xl mx-auto px-4">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center gap-3 p-4 bg-white/20 backdrop-blur-xl rounded-2xl shadow-lg border border-white/20">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 flex items-center justify-center">
+                        <i class="bi bi-cloud-upload-fill text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white drop-shadow-lg">مركز رفع الملفات</h1>
+                        <p class="text-sm text-white/80">اسحب الملفات هنا أو اخترها — ثم ارفع</p>
+                    </div>
+                </div>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="bg-emerald-500/20 border border-emerald-400 text-emerald-100 p-3 rounded-xl backdrop-blur-sm mb-5 text-center text-sm max-w-2xl mx-auto">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+            {% endwith %}
+
+            <!-- Upload Center (single page) -->
+            <div class="glass-card p-6 md:p-8">
+                <form id="uploadForm" method="post" action="{{ url_for('upload_page') }}" enctype="multipart/form-data" class="space-y-5">
+                    <!-- Keep backend contract -->
+                    <input type="hidden" name="subsection" value="{{ subsection }}">
+
+                    <!-- Dept selector -->
+                    <div>
+                        <label class="block text-white/90 font-bold mb-2 text-sm">
+                            القسم <span class="text-red-400">*</span>
+                        </label>
+                        <select
+                            name="dept"
+                            class="w-full p-3 rounded-xl bg-white/10 border border-white/20 text-white font-bold text-sm focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition-all backdrop-blur-xl"
+                            required
+                        >
+                            <option value="">اختر القسم</option>
+                            {% for dept in depts %}
+                                <option value="{{ dept.name }}" {% if dept_name == dept.name %}selected{% endif %}>{{ dept.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div
+                        id="dropzone"
+                        class="relative rounded-2xl border-2 border-dashed border-white/25 bg-white/5 p-6 transition-all"
+                        role="button"
+                        tabindex="0"
+                        aria-label="منطقة رفع الملفات"
+                    >
+                        <input id="fileInput" type="file" name="file" class="hidden" multiple required />
+
+                        <!-- Overlay content -->
+                        <div class="flex flex-col items-center text-center gap-3">
+                            <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center">
+                                <i class="bi bi-file-earmark-arrow-up text-white text-2xl"></i>
+                            </div>
+
+                            <div>
+                                <p id="dzTitle" class="text-white font-bold text-lg">اسحب الملفات هنا</p>
+                                <p id="dzHint" class="text-white/70 text-sm mt-1">أو اضغط لاختيار ملفات (PDF / Excel / Word / صور)</p>
+                            </div>
+
+                            <div class="flex flex-wrap justify-center gap-2">
+                                <button type="button" id="pickFilesBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold shadow-lg hover:shadow-xl transition-all">
+                                    <i class="bi bi-folder2-open mr-2"></i>اختر ملفات
+                                </button>
+                                <button type="button" id="clearFilesBtn" class="px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white font-bold hover:bg-white/20 transition-all" disabled>
+                                    <i class="bi bi-x-circle mr-2"></i>مسح الكل
+                                </button>
+                            </div>
+
+                            <div id="dzMeta" class="hidden text-white/80 text-xs">
+                                <span class="font-bold">Tip:</span> يمكنك رفع عدة ملفات.
+                            </div>
+                        </div>
+
+                        <!-- Drag feedback -->
+                        <div id="dzDragOverlay" class="hidden absolute inset-0 rounded-2xl bg-emerald-500/20 border-2 border-emerald-300/50 backdrop-blur-sm flex items-center justify-center">
+                            <div class="text-center">
+                                <i class="bi bi-cloud-upload-fill text-4xl text-emerald-200"></i>
+                                <p class="text-white font-bold mt-2">أفلت الملفات لبدء الرفع</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected files preview -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-white font-bold text-lg">الملفات المختارة</h3>
+                            <div class="text-white/70 text-sm">
+                                <span class="font-bold text-blue-300" id="selectedCount">0</span> ملف
+                            </div>
+                        </div>
+
+                        <div class="rounded-2xl bg-white/5 border border-white/15 p-4">
+                            <div id="filesList" class="space-y-2">
+                                <div class="text-white/60 text-sm text-center py-6" id="emptyState">
+                                    لا توجد ملفات مختارة بعد.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="flex flex-col sm:flex-row gap-3 items-stretch">
+                        <button
+                            type="submit"
+                            id="uploadBtn"
+                            class="flex-1 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2"
+                        >
+                            <i class="bi bi-upload text-lg"></i>
+                            رفع الملفات
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="sm:w-40 text-center bg-white/10 border border-white/20 text-white font-bold py-3 rounded-xl hover:bg-white/20 transition-all">
+                            رجوع
+                        </a>
+                    </div>
+
+                    <!-- Small note -->
+                    <p class="text-white/60 text-xs text-center">
+                        بعد الرفع سيظهر الملف في القسم/الـ Subsection المحدد.
+                    </p>
+                </form>
+            </div>
+
+            <!-- Footer stats bar (optional visual) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-7">
+                <div class="glass p-3 rounded-2xl text-center">
+                    <i class="bi bi-folder-fill text-xl text-blue-300 mb-1"></i>
+                    <div class="text-lg font-bold text-white">{{ depts|length }}</div>
+                    <div class="text-white/70 text-xs">الأقسام</div>
+                </div>
+                <div class="glass p-3 rounded-2xl text-center">
+                    <i class="bi bi-inbox text-xl text-yellow-400 mb-1"></i>
+                    <div class="text-lg font-bold text-white">{{ files|length if files is defined else 0 }}</div>
+                    <div class="text-white/70 text-xs">إجمالي (إن وجد)</div>
+                </div>
+                <div class="glass p-3 rounded-2xl text-center">
+                    <i class="bi bi-check-circle text-xl text-green-400 mb-1"></i>
+                    <div class="text-lg font-bold text-white">0</div>
+                    <div class="text-white/70 text-xs">معتمدة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dropzone = document.getElementById('dropzone');
+        const dzDragOverlay = document.getElementById('dzDragOverlay');
+        const fileInput = document.getElementById('fileInput');
+        const pickFilesBtn = document.getElementById('pickFilesBtn');
+        const clearFilesBtn = document.getElementById('clearFilesBtn');
+        const filesList = document.getElementById('filesList');
+        const emptyState = document.getElementById('emptyState');
+        const selectedCountEl = document.getElementById('selectedCount');
+        const uploadBtn = document.getElementById('uploadBtn');
+
+        /**
+         * We maintain a client-side list of selected files.
+         * Server-side contract stays the same: input[name="file"] multiple.
+         */
+        let selectedFiles = [];
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function syncFileInput() {
+            // Create a new FileList via DataTransfer
+            const dt = new DataTransfer();
+            selectedFiles.forEach(f => dt.items.add(f));
+            fileInput.files = dt.files;
+        }
+
+        function updateUI() {
+            const count = selectedFiles.length;
+            selectedCountEl.textContent = count;
+            clearFilesBtn.disabled = count === 0;
+            uploadBtn.disabled = count === 0;
+
+            // Toggle empty state
+            if (count === 0) {
+                emptyState.classList.remove('hidden');
+                filesList.querySelectorAll('.file-row').forEach(n => n.remove());
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Re-render list
+            filesList.querySelectorAll('.file-row').forEach(n => n.remove());
+            selectedFiles.forEach((file, idx) => {
+                const row = document.createElement('div');
+                row.className = 'file-row flex items-center justify-between gap-3 p-3 rounded-xl border border-white/15 bg-white/5';
+
+                const left = document.createElement('div');
+                left.className = 'min-w-0';
+
+                const name = document.createElement('div');
+                name.className = 'text-white font-bold text-sm truncate';
+                name.title = file.name;
+                name.textContent = file.name;
+
+                const meta = document.createElement('div');
+                meta.className = 'text-white/60 text-xs mt-1';
+                meta.textContent = formatBytes(file.size);
+
+                left.appendChild(name);
+                left.appendChild(meta);
+
+                const right = document.createElement('div');
+                right.className = 'flex items-center gap-2';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-all';
+                removeBtn.innerHTML = '<i class="bi bi-trash"></i>';
+                removeBtn.addEventListener('click', () => {
+                    selectedFiles.splice(idx, 1);
+                    syncFileInput();
+                    updateUI();
+                });
+
+                right.appendChild(removeBtn);
+                row.appendChild(left);
+                row.appendChild(right);
+
+                filesList.appendChild(row);
+            });
+        }
+
+        function addFiles(fileList) {
+            const incoming = Array.from(fileList || []);
+            if (!incoming.length) return;
+
+            // Basic de-dupe: same name + size + lastModified
+            const existingKey = new Set(selectedFiles.map(f => `${f.name}__${f.size}__${f.lastModified}`));
+            incoming.forEach(f => {
+                const key = `${f.name}__${f.size}__${f.lastModified}`;
+                if (!existingKey.has(key)) selectedFiles.push(f);
+            });
+
+            syncFileInput();
+            updateUI();
+        }
+
+        function openPicker() {
+            fileInput.click();
+        }
+
+        pickFilesBtn.addEventListener('click', openPicker);
+        dropzone.addEventListener('click', (e) => {
+            // Prevent double click if user clicks inside buttons
+            if (e.target && (e.target.id === 'pickFilesBtn' || e.target.id === 'clearFilesBtn')) return;
+            openPicker();
+        });
+
+        clearFilesBtn.addEventListener('click', () => {
+            selectedFiles = [];
+            syncFileInput();
+            updateUI();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            addFiles(e.target.files);
+        });
+
+        // Drag & drop
+        ['dragenter','dragover'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dzDragOverlay.classList.remove('hidden');
+                dropzone.classList.add('ring-2','ring-emerald-300/50');
+            });
+        });
+
+        ['dragleave','dragend','drop'].forEach(evt => {
+            dropzone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dzDragOverlay.classList.add('hidden');
+                dropzone.classList.remove('ring-2','ring-emerald-300/50');
+            });
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            if (dt && dt.files) addFiles(dt.files);
+        });
+
+        // Init
+        updateUI();
+    </script>
+</body>
+</html>
+

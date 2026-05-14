@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html dir="{% if lang == 'en' %}ltr{% else %}rtl{% endif %}" lang="{% if lang == 'en' %}en{% else %}ar{% endif %}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ _('dashboard') }} - Tasheed DMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="[theme='light']">
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-md shadow-lg z-50 border-b border-white/20">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <button id="sidebar-toggle" class="text-white p-2 rounded-lg hover:bg-white/20 mr-4 lg:hidden">
+                    <i class="bi bi-list text-xl"></i>
+                </button>
+                <a class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent flex items-center" href="{{ url_for('dashboard') }}">
+                    <img src="https://i.ibb.co/NvY0WVr/543459255-1166843308797182-4051582382596471745-n.jpg" alt="Tasheed Logo" class="w-12 h-12 mr-3 rounded-full border border-white/20 shadow-lg" loading="lazy">
+                    <span class="leading-none">Tasheed</span>
+                </a>
+                <div class="flex items-center space-x-2 space-x-reverse">
+                    <!-- Language Switcher -->
+                    <div class="flex bg-white/20 backdrop-blur-sm rounded-xl border border-white/20 overflow-hidden">
+                        <a href="{{ url_for('set_language', lang='ar') }}" class="px-3 py-1.5 text-gray-700 font-semibold hover:bg-white/40 transition-all text-sm {% if lang == 'ar' %}bg-white/50 font-bold{% endif %}">العربية</a>
+                        <div class="w-px bg-white/20"></div>
+                        <a href="{{ url_for('set_language', lang='en') }}" class="px-3 py-1.5 text-gray-700 font-semibold hover:bg-white/40 transition-all text-sm {% if lang == 'en' %}bg-white/50 font-bold{% endif %}">English</a>
+                    </div>
+                    <select id="theme-select" class="ml-2 bg-white/20 border border-white/30 rounded-lg px-3 py-1.5 text-white font-semibold text-sm focus:ring-2 focus:ring-blue-500/30">
+                        <option value="light">{{ _('light') }}</option>
+                        <option value="dark">{{ _('dark') }}</option>
+                        <option value="blue">{{ _('blue') }}</option>
+                        <option value="purple">{{ _('purple') }}</option>
+                        <option value="green">{{ _('green') }}</option>
+                        <option value="gradient">{{ _('gradient') }}</option>
+                        <option value="rainbow">{{ _('rainbow') }}</option>
+                    </select>
+
+                    <style>
+                        /* Full-page theme override (no dependency on missing classes in theme.css) */
+                        body[theme="light"]{ --bg-primary:#f8fafc; --bg-secondary:#e2e8f0; --text-primary:#0f172a; --text-muted:rgba(15,23,42,.65); --card-bg:rgba(255,255,255,.72); --glass-bg:rgba(255,255,255,.45); --border-color:rgba(15,23,42,.15); }
+                        body[theme="dark"]{ --bg-primary:#0b1020; --bg-secondary:#111827; --text-primary:#e5e7eb; --text-muted:rgba(229,231,235,.65); --card-bg:rgba(17,24,39,.75); --glass-bg:rgba(255,255,255,.10); --border-color:rgba(255,255,255,.12); }
+                        body[theme="blue"]{ --bg-primary:#07122b; --bg-secondary:#0b1a3f; --text-primary:#dbeafe; --text-muted:rgba(219,234,254,.65); --card-bg:rgba(17,58,105,.55); --glass-bg:rgba(59,130,246,.18); --border-color:rgba(59,130,246,.35); }
+                        body[theme="purple"]{ --bg-primary:#160a2a; --bg-secondary:#230f3f; --text-primary:#f3e8ff; --text-muted:rgba(243,232,255,.65); --card-bg:rgba(88,28,135,.45); --glass-bg:rgba(168,85,247,.18); --border-color:rgba(168,85,247,.35); }
+                        body[theme="green"]{ --bg-primary:#051b14; --bg-secondary:#083222; --text-primary:#d1fae5; --text-muted:rgba(209,250,229,.65); --card-bg:rgba(16,185,129,.28); --glass-bg:rgba(16,185,129,.18); --border-color:rgba(16,185,129,.35); }
+                        body[theme="gradient"]{ --bg-primary:#2b0a2f; --bg-secondary:#0a1630; --text-primary:#e0e7ff; --text-muted:rgba(224,231,255,.65); --card-bg:rgba(124,58,237,.20); --glass-bg:rgba(124,58,237,.15); --border-color:rgba(124,58,237,.35); }
+                        body[theme="rainbow"]{ --bg-primary:#0b0b0f; --bg-secondary:#151521; --text-primary:#fff; --text-muted:rgba(255,255,255,.65); --card-bg:rgba(255,255,255,.08); --glass-bg:rgba(255,255,255,.10); --border-color:rgba(255,255,255,.18); }
+                        body{ background: var(--bg-primary) !important; color: var(--text-primary) !important; }
+                        *{ color: inherit; }
+                        .bg-white\/10{ background-color: rgba(255,255,255,.10) !important; }
+                        .bg-white\/20{ background-color: rgba(255,255,255,.20) !important; }
+                        .bg-white\/30{ background-color: rgba(255,255,255,.30) !important; }
+                        .bg-white\/40{ background-color: rgba(255,255,255,.40) !important; }
+                        .bg-white\/50{ background-color: rgba(255,255,255,.50) !important; }
+                        .glass, .glass-card{ background: var(--glass-bg) !important; border-color: var(--border-color) !important; }
+                        body::before{ background: linear-gradient(to bottom, rgba(0,0,0,.70), rgba(127,29,29,.35), rgba(0,0,0,.75)) !important; }
+                        /* navbar + dropdown readability */
+                        nav{ border-color: var(--border-color) !important; }
+                    </style>
+                    <a href="{{ url_for('dashboard') }}" class="text-gray-700 hover:text-blue-600 font-semibold px-4 py-2 rounded-lg transition-all">{{ _('dashboard') }}</a>
+                    <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">{{ _('logout') }}</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Departments strip (horizontal chips) -->
+            <div id="departments-strip" class="mt-20 mb-4">
+
+                    <div class="bg-white/10 backdrop-blur-xl rounded-2xl shadow-xl border border-white/20 p-3">
+
+                    <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
+
+                        <!-- Quick actions (manage users/depts) -->
+                            <a href="{{ url_for('admin_users') }}" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/20 hover:bg-white/30 border border-white/20 text-white text-xs font-bold transition-all">
+
+
+                            <i class="bi bi-people"></i>
+                            إدارة المستخدمين
+                        </a>
+                        <a href="{{ url_for('admin_depts') }}" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/20 hover:bg-white/30 border border-white/20 text-white text-xs font-bold transition-all">
+                            <i class="bi bi-building-add"></i>
+                            إدارة الأقسام
+                        </a>
+                        <a href="{{ url_for('backup') }}" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white/20 hover:bg-white/30 border border-white/20 text-white text-xs font-bold transition-all sm:col-span-1">
+                            <i class="bi bi-cloud-download"></i>
+                            {{ _('backup') }}
+                        </a>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-bold text-white flex items-center">
+                                <i class="bi bi-grid-3x3-gap-fill text-blue-300 ml-2"></i>
+                                {{ _('departments') }}
+                            </span>
+                            <span class="hidden sm:inline text-xs text-white/60"></span>
+
+                        </div>
+                        <div class="flex items-center">
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 overflow-x-auto" style="-ms-overflow-style: none; scrollbar-width: none;">
+                        <div class="flex items-center gap-2" style="white-space: nowrap;">
+                                <div class="flex items-center gap-2">
+
+                                    <div id="online-users-table-wrap" class="hidden absolute left-15 top-full mt-2 w-72 z-[60]">
+                                        <div class="bg-white/10 backdrop-blur-xl border border-white/20 rounded-xl p-3 shadow-2xl">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="text-white/80 text-xs font-bold">
+                                                    <i class="bi bi-people-fill ml-1 text-blue-300"></i> قائمة المتصلين
+                                                </span>
+                                                <span id="online-users-count" class="text-blue-300 text-xs font-bold">0</span>
+                                            </div>
+                                            <div class="overflow-hidden rounded-lg">
+                                                <table class="w-full text-right text-xs">
+                                                    <thead>
+                                                        <tr class="text-white/70 border-b border-white/10">
+                                                            <th class="py-2 px-2">المستخدم</th>
+                                                            <th class="py-2 px-2">الحالة</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="online-users-table-body">
+                                                        <tr>
+                                                            <td class="py-2 px 3 text-white/70" colspan="2">جاري تحميل المتصلين...</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Main depts (skip special handling for now) -->
+                            {% for dept in depts %}
+                                <a href="{{ url_for('dept_page', dept=dept.name) }}"
+                                   class="department-chip inline-flex items-center px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 text-white text-xs font-bold hover:bg-white/20 transition-all"
+                                   data-dept="{{ dept.name }}"
+                                   {% if request.args.get('dept') == dept.name %}style="background: linear-gradient(90deg, rgba(59,130,246,.35), rgba(99,102,241,.35)); border-color: rgba(56,189,248,.6);"{% endif %}>
+                                    <i class="bi bi-folder-fill ml-2 text-blue-200"></i>
+                                    {{ dept.name }}
+                                </a>
+                            {% endfor %}
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- (Old sidebar hidden) -->
+            <div id="sidebar" class="hidden" aria-hidden="true">
+
+                <!-- Online Users Widget -->
+                <div class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-3 mb-3">
+                    <h4 class="text-sm font-bold text-white mb-2 flex items-center">
+                        <i class="bi bi-people-fill mr-1"></i> المتصلون الآن
+                    </h4>
+                    <div id="online-users-list" class="space-y-1 max-h-24 overflow-y-auto">
+                        <div class="text-white/70 text-xs text-center">جاري تحميل المتصلين...</div>
+                    </div>
+                </div>
+                
+                <h3 class="text-lg font-bold text-white mb-3 px-2">{{ _('departments') }}</h3>
+                <div class="space-y-1.5">
+                    <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-xl p-3 mb-1">
+
+                        <div class="grid grid-cols-2 gap-1 pl-2">
+                            <a href="{{ url_for('dept_page', dept='الانشائي') }}" class="p-3 rounded-lg bg-white/20 hover:bg-white/40 text-sm text-white font-semibold transition-all text-center"><i class="bi bi-building"></i> الانشائي</a>
+                            <a href="{{ url_for('dept_page', dept='الخطابات الصادره') }}" class="p-3 rounded-lg bg-white/20 hover:bg-white/40 text-sm text-white font-semibold transition-all text-center"><i class="bi bi-envelope"></i> خطابات صادرة</a>
+                            <a href="{{ url_for('dept_page', dept='الخطابات الواردة') }}" class="p-3 rounded-lg bg-white/20 hover:bg-white/40 text-sm text-white font-semibold transition-all text-center"><i class="bi bi-inbox"></i> خطابات واردة</a>
+                            <a href="{{ url_for('dept_page', dept='الكهرباء') }}" class="p-3 rounded-lg bg-white/20 hover:bg-white/40 text-sm text-white font-semibold transition-all text-center"><i class="bi bi-lightning"></i> الكهرباء</a>
+                            <a href="{{ url_for('dept_page', dept='المعماري') }}" class="p-3 rounded-lg bg-white/20 hover:bg-white/40 text-sm text-white font-semibold transition-all text-center"><i class="bi bi-house"></i> المعماري</a>
+                            <a href="{{ url_for('dept_page', dept='الميكانيكا') }}" class="p-3 rounded-lg bg-white/20 hover:bg-white/40 text-sm text-white font-semibold transition-all text-center"><i class="bi bi-gear"></i> الميكانيكا</a>
+                        </div>
+                    </div>
+                    {% for dept in depts %}
+                    {% if dept.name == 'المكتب الفني' %}
+
+                    <div class="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-xl p-3 mb-1">
+                        <a href="{{ url_for('mekteb') }}" class="block text-white font-bold text-sm mb-2 transition-all hover:translate-x-1 flex items-center">
+                            <i class="bi bi-building-gear mr-1.5"></i>{{ dept.name }}
+                        </a>
+                        <div class="grid grid-cols-2 gap-1.5 pl-2">
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='معماري') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-bricks"></i> المعماري</a>
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='انشائي') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-building"></i> الإنشائي</a>
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='كهرباء') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-lightning-charge"></i> الكهرباء</a>
+                            <a href="{{ url_for('upload_page', dept='المكتب الفني', subsection='ميكانيكا') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center"><i class="bi bi-gear"></i> الميكانيكا</a>
+                        </div>
+                    </div>
+                    {% elif dept.name == 'الانشائي' %}
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-3 mb-1">
+                        <a href="{{ url_for('enshaei') }}" class="block text-white font-bold text-sm mb-2 transition-all hover:translate-x-1 flex items-center">
+                            <i class="bi bi-folder-fill mr-1.5"></i>{{ dept.name }}
+                        </a>
+                        <div class="grid grid-cols-2 gap-1.5 pl-2">
+                            <a href="/enshaei?sub=رفع_الملفات" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center">{{ _('upload_files') }}</a>
+                            <a href="/elaemadat" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center">{{ _('dependencies') }}</a>
+                            <a href="{{ url_for('dc_piece', qetaa_id='qetaa5') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('piece5') }}"><i class="bi bi-eye"></i> {{ _('piece5') }}</a>
+                            <a href="{{ url_for('dc_piece', qetaa_id='qetaa6') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('piece6') }}"><i class="bi bi-eye"></i> {{ _('piece6') }}</a>
+                            <a href="{{ url_for('dc_piece', qetaa_id='qetaa23') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('piece23') }}"><i class="bi bi-eye"></i> {{ _('piece23') }}</a>
+
+                            <a href="{{ url_for('elaemadat') }}" class="p-2 rounded-lg bg-white/20 hover:bg-white/40 text-xs text-white font-semibold transition-all text-center" title="{{ _('dependencies') }}"><i class="bi bi-check-circle"></i> {{ _('dependencies') }}</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="{{ url_for('dept_page', dept=dept.name) }}" class="block p-2.5 rounded-xl bg-white/20 hover:bg-white/40 text-white font-semibold text-sm transition-all hover:translate-x-1 {% if request.args.get('dept') == dept.name %}bg-gradient-to-r from-blue-500 to-indigo-500 shadow ring-1 ring-blue-400/50{% endif %} flex items-center">
+                        <i class="bi bi-folder-fill mr-2"></i>{{ dept.name }}
+                    </a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                <div class="mt-4 pt-3 border-t border-white/20 space-y-2">
+                    <a href="{{ url_for('admin_depts') }}" class="block w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold py-2.5 px-4 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-center text-sm">
+                        <i class="bi bi-building-add mr-1"></i>{{ _('manage_depts') }}
+                    </a>
+                    <a href="{{ url_for('backup') }}" class="block w-full bg-gradient-to-r from-red-500 to-red-600 text-white font-bold py-2.5 px-4 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-center text-sm">
+                        <i class="bi bi-cloud-download mr-1"></i>{{ _('backup') }}
+                    </a>
+                    <a href="{{ url_for('upload_page') }}" class="block w-full bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-2.5 px-4 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all text-center text-sm">
+                        <i class="bi bi-cloud-upload mr-1"></i>{{ _('upload_file') }}
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main content -->
+            <main id="main-content" class="col-md-12 px-md-4 py-4 transition-all duration-300 ml-0 pt-0">
+                <div class="pt-32">
+
+
+
+                    <div class="flex justify-between items-center mb-8">
+<h1 class="text-4xl font-bold text-white drop-shadow-2xl bg-gradient-to-r from-white to-transparent bg-clip-text p-4 ml-auto">{{ _('dashboard') }}</h1>
+                        <div class="text-2xl font-bold text-white drop-shadow-lg bg-white/20 px-6 py-3 rounded-2xl backdrop-blur-sm border border-white/30 mr-auto w-fit">{{ _('welcome') }} {{ current_user.username }} <i class="bi bi-person-circle ml-2 text-xl"></i></div>
+                    </div>
+
+                    {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="bg-green-500/20 border border-green-400 text-green-100 p-6 rounded-2xl backdrop-blur-sm mb-8 max-w-2xl mx-auto">
+                            {{ messages[0] }}
+                        </div>
+                    {% endif %}
+                    {% endwith %}
+
+                    <!-- Stats Card Only -->
+                    <div class="grid md:grid-cols-1 gap-6 mb-8">
+                        <div class="bg-white/20 backdrop-blur-xl rounded-2xl p-6 border border-white/30 shadow-xl text-center compact-stats">
+                            <h4 class="text-xl font-bold text-white mb-6">{{ _('statistics') }}</h4>
+                            <div class="grid grid-cols-3 gap-6">
+                                <div>
+                                    <div class="text-2xl font-bold text-blue-300 mb-1">{{ files|length }}</div>
+                                    <div class="text-white/80 text-sm">{{ _('total_files') }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-green-300 mb-1">{{ files|selectattr('status', 'equalto', 'approved')|list|length }}</div>
+                                    <div class="text-white/80 text-sm">{{ _('approved') }}</div>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-yellow-300 mb-1">{{ files|selectattr('status', 'equalto', 'pending')|list|length }}</div>
+                                    <div class="text-white/80 text-sm">{{ _('pending') }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management (in-dashboard section) -->
+                    {% if can_manage_users %}
+                    <div class="bg-white/10 backdrop-blur-xl rounded-xl p-3 border border-white/20 shadow-xl max-h-[520px] overflow-y-auto mb-8">
+                        <div class="flex items-center justify-between p-3">
+                            <h3 class="text-lg font-bold text-white">إدارة المستخدمين</h3>
+                            <span class="text-blue-300 text-sm font-bold">({{ users|length }})</span>
+                        </div>
+
+                        <!-- Add User -->
+                        <div class="bg-white/10 backdrop-blur-xl rounded-xl p-5 border border-white/20 shadow-xl mb-6 mx-3">
+                            <h4 class="text-xl font-bold text-white mb-4"><i class="bi bi-person-plus ml-2"></i>إضافة مستخدم</h4>
+                            <form method="post" action="{{ url_for('admin_users') }}">
+                                <input type="hidden" name="action" value="create" />
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-white/80 text-sm mb-2">اسم المستخدم</label>
+                                        <input name="username" class="glass-input w-full rounded-lg px-3 py-2" required />
+                                    </div>
+                                    <div>
+                                        <label class="block text-white/80 text-sm mb-2">كلمة المرور</label>
+                                        <input type="password" name="password" class="glass-input w-full rounded-lg px-3 py-2" required />
+                                    </div>
+                                    <div>
+                                        <label class="block text-white/80 text-sm mb-2">الدور</label>
+                                        <select name="role" class="glass-input w-full rounded-lg px-3 py-2" required>
+                                            {% for r in roles %}
+                                              <option value="{{ r }}">{{ r }}</option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex justify-end">
+                                    <button type="submit" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-bold px-6 py-2 rounded-xl shadow hover:shadow-lg transform hover:-translate-y-0.5 transition-all">
+                                        إنشاء
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Users table -->
+                        <div class="overflow-x-auto px-3 pb-3">
+                            <table class="w-full text-right">
+                                <thead>
+                                    <tr class="text-white/80 text-xs">
+                                        <th class="py-2 px-2">#</th>
+                                        <th class="py-2 px-2">اسم المستخدم</th>
+                                        <th class="py-2 px-2">الدور</th>
+                                        <th class="py-2 px-2">تعديل</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for u in users %}
+                                        <tr class="border-t border-white/10">
+                                            <td class="py-3 px-2 text-white/70 text-sm">{{ loop.index }}</td>
+                                            <td class="py-3 px-2 text-white font-semibold">{{ u.username }}</td>
+                                            <td class="py-3 px-2">
+                                                <form method="post" action="{{ url_for('admin_users') }}" class="flex items-center gap-2">
+                                                    <input type="hidden" name="action" value="update_role" />
+                                                    <input type="hidden" name="user_id" value="{{ u.id }}" />
+                                                    <select name="role" class="glass-input rounded-lg px-3 py-2" required>
+                                                        {% for r in roles %}
+                                                            <option value="{{ r }}" {% if u.role==r %}selected{% endif %}>{{ r }}</option>
+                                                        {% endfor %}
+                                                    </select>
+                                                    <button type="submit" class="bg-white/20 hover:bg-white/30 text-white font-bold px-3 py-2 rounded-lg">حفظ</button>
+                                                </form>
+                                            </td>
+                                            <td class="py-3 px-2">
+                                                <form method="post" action="{{ url_for('admin_users') }}" onsubmit="return confirm('حذف المستخدم؟');">
+                                                    <input type="hidden" name="action" value="delete" />
+                                                    <input type="hidden" name="user_id" value="{{ u.id }}" />
+                                                    <button type="submit" class="bg-red-500/20 hover:bg-red-500/30 text-red-200 font-bold px-3 py-2 rounded-lg" {% if u.username=='admin' %}disabled{% endif %}>
+                                                        حذف
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Files Grid Compact -->
+                    <div class="bg-white/10 backdrop-blur-xl rounded-xl p-3 border border-white/20 shadow-xl max-h-96 overflow-y-auto">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-lg font-bold text-white">{{ _('documents') }} <span class="text-blue-300">({{ files|length }})</span></h3>
+                            <div class="flex items-center space-x-2 space-x-reverse">
+                                <select class="p-1 rounded-lg bg-white/20 border border-white/30 text-white font-semibold min-w-[100px] text-xs focus:ring-2 focus:ring-blue-500/30 bulk-action">
+                                    <option value="">{{ _('actions') }}</option>
+                                    <option value="pending">{{ _('pending') }}</option>
+                                    <option value="approved">{{ _('approved') }}</option>
+                                    <option value="rejected">{{ _('rejected') }}</option>
+                                    <option value="delete">{{ _('delete') }}</option>
+                                </select>
+                                <select id="deptFilter" class="p-1 rounded-lg bg-white/20 border border-white/30 text-white font-semibold min-w-[140px] text-xs focus:ring-2 focus:ring-blue-500/30">
+                                    <option value="">{{ _('all_depts') }}</option>
+                                    {% for dept in depts %}
+                                    <option value="{{ dept.name }}" {% if request.args.get('dept') == dept.name %}selected{% endif %}>{{ dept.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div id="filesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <label class="col-span-full flex items-center p-2 bg-white/10 rounded-lg border border-white/20">
+                                <input type="checkbox" id="selectAll" class="w-4 h-4 text-blue-600 bg-white/50 border-white/50 rounded focus:ring-blue-500 focus:ring-1 mr-2">
+                                <span class="text-white font-semibold text-sm">{{ _('select_all') }}</span>
+                                <span id="selectedCount" class="mr-auto text-blue-300 font-bold text-sm">0 {{ _('selected') }}</span>
+                            </label>
+                            {% for file in files %}
+                            <div class="group bg-white/20 backdrop-blur-xl rounded-lg p-2 border border-white/30 hover:bg-white/30 hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5">
+                                <div class="flex justify-between items-start mb-1">
+                                    <input type="checkbox" class="w-4 h-4 text-blue-600 bg-white/50 border-white/50 rounded focus:ring-blue-500 focus:ring-1 checkbox-file" data-id="{{ file.id }}" data-filename="{{ file.filename }}">
+                                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-info-500 to-blue-500 text-white">{{ file.dept.name }}</span>
+                                    <div class="flex space-x-0.5 space-x-reverse">
+                                        <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-1 text-blue-300 hover:text-blue-100 transition-all text-xs" target="_blank" title="{{ _('view') }}">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a href="/status/{{ file.id }}/approved" class="p-1 text-emerald-400 hover:text-emerald-200 transition-all text-xs" title="{{ _('approve') }}">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                        </a>
+                                        <a href="/status/{{ file.id }}/rejected" class="p-1 text-red-400 hover:text-red-200 transition-all text-xs" title="{{ _('rejected') }}">
+                                            <i class="bi bi-x-circle-fill"></i>
+                                        </a>
+
+                                        {% if current_user.role in ['admin','users_manager'] %}
+                                        <form method="post" action="{{ url_for('delete_file', file_id=file.id) }}" onsubmit="return confirm('حذف الملف؟');" class="inline">
+                                            <button type="submit" class="p-1 text-red-300 hover:text-red-100 transition-all text-xs" title="حذف">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="mb-1">
+                                    <h4 class="font-bold text-white text-xs truncate">{{ file.filename }}</h4>
+                                    <p class="text-white/70 text-[10px]">{{ file.upload_date.strftime('%Y-%m-%d') }}</p>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold shadow-sm {% if file.status == 'approved' %}bg-emerald-500 text-white{% elif file.status == 'rejected' %}bg-red-500 text-white{% else %}bg-yellow-500 text-white{% endif %}">
+                                        {{ {'pending': _('pending'), 'approved': _('approved'), 'rejected': _('rejected')}[file.status] }}
+                                    </span>
+                                    <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-2 py-0.5 rounded font-medium text-[10px] hover:from-blue-600 hover:to-indigo-700 shadow-sm transition-all" target="_blank">{{ _('download') }}</a>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="col-span-full text-center py-8">
+                                <i class="bi bi-folder-x text-3xl text-white/50 mb-2"></i>
+                                <h4 class="text-lg font-bold text-white/80 mb-1">{{ _('no_documents') }}</h4>
+                                <p class="text-white/60 text-sm">{{ _('start_upload') }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+<!-- SocketIO Realtime -->
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script>
+        const socket = io();
+
+        // Themes (dashboard quick select)
+        (function initThemes(){
+            const body = document.body;
+            const sel = document.getElementById('theme-select');
+            if(!sel || !body) return;
+
+            // Map to css classes provided by theme.css (currently only base reds exist)
+            const applyTheme = (t)=>{
+                // Reset any theme-related classes
+                body.classList.remove('theme-light','theme-dark','theme-blue','theme-purple','theme-green','theme-gradient','theme-rainbow');
+                body.classList.add('theme-' + t);
+
+                // Also keep attribute used by template
+                body.setAttribute('theme', t);
+            };
+
+            applyTheme(sel.value || 'light');
+            sel.addEventListener('change', (e)=> applyTheme(e.target.value));
+        })();
+
+        socket.on('connect', function() {
+
+            console.log('Connected');
+            // Join chat with username
+            socket.emit('join_chat', {username: '{{ current_user.username }}'});
+        });
+        socket.on('new_file', function(data) {
+            location.reload();
+        });
+        
+        function renderOnlineUsers(users, opts = { showTable: true }) {
+            const container = document.getElementById('online-users-list');
+            const chip = document.getElementById('online-users-chip');
+
+            // Sidebar list (kept for backward compatibility)
+            if (container) {
+                if (users && users.length > 0) {
+                    container.innerHTML = users.map(user =>
+                        '<div class="flex items-center text-white text-xs bg-white/20 rounded px-2 py-1">' +
+                            '<i class="bi bi-person-fill mr-1"></i>' + user +
+                        '</div>'
+                    ).join('');
+                } else {
+                    container.innerHTML = '<div class="text-white/70 text-xs text-center">لا يوجد متصلون</div>';
+                }
+            }
+
+            // New compact table under chip
+            const tableWrap = document.getElementById('online-users-table-wrap');
+            const tableBody = document.getElementById('online-users-table-body');
+            const countEl = document.getElementById('online-users-count');
+
+            if (chip) {
+                chip.innerHTML = '<i class="bi bi-clock-history ml-2"></i> المتصلون الآن';
+            }
+
+            if (countEl) countEl.textContent = (users && users.length) ? users.length : 0;
+
+            if (opts.showTable && tableWrap && tableBody) {
+                if (!users || users.length === 0) {
+                    tableWrap.classList.add('hidden');
+                } else {
+                    tableWrap.classList.remove('hidden');
+                    tableBody.innerHTML = users.map((user) => (
+                        '<tr class="border-t border-white/10">' +
+                            '<td class="py-2 px-2 text-white font-semibold">' + user + '</td>' +
+                            '<td class="py-2 px-2 text-emerald-300 font-bold">متصل</td>' +
+                        '</tr>'
+                    )).join('');
+                }
+            }
+        }
+
+        // Toggle dropdown on chip click
+        (function attachDropdownToggle() {
+            const dropdown = document.getElementById('online-users-dropdown');
+            const chipBtn = document.getElementById('online-users-chip');
+            const tableWrap = document.getElementById('online-users-table-wrap');
+            if (!dropdown || !chipBtn || !tableWrap) return;
+
+            chipBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // If hidden, only open when there is data loaded (non-zero)
+                // count is stored in #online-users-count
+                const countEl = document.getElementById('online-users-count');
+                const count = countEl ? parseInt(countEl.textContent || '0', 10) : 0;
+                if (count <= 0) return;
+                tableWrap.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', () => {
+                if (tableWrap && !tableWrap.classList.contains('hidden')) {
+                    tableWrap.classList.add('hidden');
+                }
+            });
+        })();
+
+        // Update online users list
+        socket.on('online_users_update', function(data) {
+            const users = (data && data.users) ? data.users : [];
+            renderOnlineUsers(users, { showTable: true });
+        });
+
+        // Initial load of online users (also updates chip label and count)
+        (function initOnlineUsers() {
+            const tableWrap = document.getElementById('online-users-table-wrap');
+            const tableBody = document.getElementById('online-users-table-body');
+            const countEl = document.getElementById('online-users-count');
+
+            if (countEl) countEl.textContent = '0';
+            if (tableWrap && tableBody) {
+                tableWrap.classList.remove('hidden');
+                tableBody.innerHTML = '<tr><td class="py-2 px-2 text-white/70" colspan="2">جاري تحميل المتصلين...</td></tr>';
+            }
+
+            fetch('/api/online_users')
+                .then(res => res.json())
+                .then(data => {
+                    const users = (data && data.users) ? data.users : [];
+                    renderOnlineUsers(users, { showTable: true });
+                    // Ensure table/hidden state matches count
+                    if (countEl) countEl.textContent = String(users.length);
+                })
+                .catch(() => {
+                    if (tableWrap && tableBody) {
+                        tableWrap.classList.remove('hidden');
+                        tableBody.innerHTML = '<tr><td class="py-2 px-2 text-white/70" colspan="2">تعذر تحميل المتصلين</td></tr>';
+                    }
+                    if (countEl) countEl.textContent = '0';
+                });
+        })();
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
