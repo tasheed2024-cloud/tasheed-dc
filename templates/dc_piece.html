@@ -127,7 +127,7 @@
 
                 const selected = mapping[tabKey];
                 // upload_page expects query params: dept, subsection
-                uploadLink.href = `/upload?dept=${encodeURIComponent(selected.dept)}&subsection=${encodeURIComponent('{{ piece_id }}')`;
+uploadLink.href = `${request.script_root}/upload?dept=${encodeURIComponent(selected.dept)}&subsection=${encodeURIComponent('{{ piece_id }}')`;
             }
 
             btns.forEach(btn => btn.addEventListener('click', () => setActive(btn.dataset.tab)));

@@ -25,6 +25,17 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tasheed.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['UPLOAD_FOLDER'] = 'uploads'
 
+# GitHub Pages / reverse-proxy subpath support.
+# Example hosted URL: https://tasheed2024-cloud.github.io/tasheed-dc/
+# When deploying behind a subpath, set env var TASHEED_BASE_PATH=/tasheed-dc
+app.config['TASHEED_BASE_PATH'] = os.getenv('TASHEED_BASE_PATH', '/tasheed-dc')
+app.config['APPLICATION_ROOT'] = app.config['TASHEED_BASE_PATH']
+
+@app.before_request
+def _apply_base_path():
+    # Keep application_root consistent with each request.
+    app.config['APPLICATION_ROOT'] = app.config.get('TASHEED_BASE_PATH', '/')
+
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'

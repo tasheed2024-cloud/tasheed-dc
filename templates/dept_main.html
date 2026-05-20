@@ -135,12 +135,12 @@
                                         <i class="bi bi-box-arrow-down text-sm"></i>
                                     </a>
                                     {% if file.status != 'approved' %}
-                                    <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/60 hover:bg-emerald-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="{{ _('approve') }}">
+<a href="{{ request.script_root }}/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/60 hover:bg-emerald-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="{{ _('approve') }}">
                                         <i class="bi bi-check-lg text-sm"></i>
                                     </a>
                                     {% endif %}
                                     {% if file.status != 'rejected' %}
-                                    <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500/60 hover:bg-red-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="{{ _('rejected') }}">
+<a href="{{ request.script_root }}/status/{{ file.id }}/rejected" class="p-2 bg-red-500/60 hover:bg-red-500 rounded-xl transition-all text-white shadow hover:shadow-md hover:scale-105" title="{{ _('rejected') }}">
                                         <i class="bi bi-x-lg text-sm"></i>
                                     </a>
                                     {% endif %}

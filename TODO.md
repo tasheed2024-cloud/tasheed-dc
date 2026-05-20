@@ -1,26 +1,15 @@
-# TODO - Tasheed 2027
+## Task: Open site at GitHub Pages subpath (/tasheed-dc/)
 
-## تشغيل البرنامج (Run)
-- [ ] التأكد من تثبيت المتطلبات (requirements) أو تثبيت باقات Flask المطلوبة
-- [ ] تشغيل التطبيق عبر run_blackbox.bat أو `python app.py`
-- [ ] فتح المتصفح على: http://localhost:5000
-- [ ] تسجيل الدخول باستخدام admin / admin (إن لم يكن موجوداً)
-- [ ] التأكد من مسار حفظ الملفات: uploads/
+### Plan (high level)
+- Fix Flask URL generation & redirects to respect a subpath base.
+- Remove hardcoded leading-slash links in templates (e.g. `/status/...`) or make them use `url_for` / `full_path` helper.
+- Ensure SocketIO and fetch endpoints work behind a subpath.
 
-## مركز الرفع (Upload Center)
-- [x] إضافة صفحة `templates/upload.html`
-- [ ] إضافة أي CSS مخصص (إن احتجنا)
-- [ ] اختبار الرفع `/upload` ورفع ملف/ملفات
-
-## Backup كامل (نسخة متكاملة)
-- [ ] تشغيل السكربت: `E:\Tasheed 2027\backup_all.bat`
-- [ ] سيُنشئ ZIP كامل للمجلد `E:\Tasheed 2027\` داخل `E:\Tasheed 2027\backups`
-
-## صلاحيات الأقسام حسب المستخدم
-- [ ] إضافة جدول صلاحيات user->department
-- [ ] إضافة UI في إدارة المستخدمين لتحديد الأقسام المسموحة
-- [ ] تفعيل فلترة الوصول في pages: /dept, /qetaa, /dc, /enshaei, /mekteb, dashboard
-- [ ] اختبار صلاحيات admin فقط يراها كلها
-
-
+### Steps
+1. Inspect Flask app for any fixed redirects/links or config missing for subpath.
+2. Add configuration for base path (e.g. `SCRIPT_NAME`/`APPLICATION_ROOT` support).
+3. Add `url_for` compatibility for subpath by using `APPLICATION_ROOT` and/or `ProxyFix`.
+4. Replace template hardcoded `href="/status/..."`, `fetch('/api/...')`, and JS `href = '/upload?...'` with prefix-aware URLs.
+5. Test locally by setting base path (env var) and verifying navigation + file serving.
+6. Provide run/deploy instructions for GitHub Pages (or the hosting platform) to ensure correct entry route.
 

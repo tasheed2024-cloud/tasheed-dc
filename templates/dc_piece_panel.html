@@ -34,10 +34,10 @@
                     <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-2 bg-blue-500/50 hover:bg-blue-500 rounded-xl text-white transition-all" target="_blank" title="تنزيل">
                         <i class="bi bi-download"></i>
                     </a>
-                    <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/50 hover:bg-emerald-500 rounded-xl text-white transition-all" title="اعتماد">
+<a href="{{ request.script_root }}/status/{{ file.id }}/approved" class="p-2 bg-emerald-500/50 hover:bg-emerald-500 rounded-xl text-white transition-all" title="اعتماد">
                         <i class="bi bi-check-circle"></i>
                     </a>
-                    <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500/50 hover:bg-red-500 rounded-xl text-white transition-all" title="رفض">
+<a href="{{ request.script_root }}/status/{{ file.id }}/rejected" class="p-2 bg-red-500/50 hover:bg-red-500 rounded-xl text-white transition-all" title="رفض">
                         <i class="bi bi-x-circle"></i>
                     </a>
 

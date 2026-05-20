@@ -16,7 +16,7 @@
                 <a href="{{ url_for('dashboard') }}" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent flex items-center">
                     <i class="bi bi-arrow-right text-2xl mr-3"></i>لوحة التحكم الرئيسية
                 </a>
-                <a href="/enshaei" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent flex items-center">
+<a href="{{ request.script_root }}/enshaei" class="text-xl font-bold bg-gradient-to-r from-emerald-400 to-teal-500 bg-clip-text text-transparent flex items-center">
                     <i class="bi bi-arrow-left text-2xl mr-3"></i>الإنشائي
                 </a>
                 <a href="{{ url_for('logout') }}" class="bg-gradient-to-r from-red-500 to-red-600 text-white font-semibold px-6 py-2 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300">خروج</a>
@@ -123,10 +123,10 @@
                         <div class="flex justify-between items-start mb-4">
                             <span class="px-3 py-1 rounded-xl text-xs font-bold bg-yellow-500 text-white">معلق</span>
                             <div class="flex space-x-1 space-x-reverse">
-                                <a href="/status/{{ file.id }}/approved" class="p-2 bg-emerald-500 rounded-xl text-white hover:scale-110 transition-all" title="اعتماد">
+<a href="{{ request.script_root }}/status/{{ file.id }}/approved" class="p-2 bg-emerald-500 rounded-xl text-white hover:scale-110 transition-all" title="اعتماد">
                                     <i class="bi bi-check-lg"></i>
                                 </a>
-                                <a href="/status/{{ file.id }}/rejected" class="p-2 bg-red-500 rounded-xl text-white hover:scale-110 transition-all" title="رفض">
+<a href="{{ request.script_root }}/status/{{ file.id }}/rejected" class="p-2 bg-red-500 rounded-xl text-white hover:scale-110 transition-all" title="رفض">
                                     <i class="bi bi-x-lg"></i>
                                 </a>
 

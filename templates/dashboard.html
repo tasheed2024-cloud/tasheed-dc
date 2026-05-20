@@ -388,10 +388,10 @@
                                         <a href="{{ url_for('uploaded_file', filename=file.filename) }}" class="p-1 text-blue-300 hover:text-blue-100 transition-all text-xs" target="_blank" title="{{ _('view') }}">
                                             <i class="bi bi-eye-fill"></i>
                                         </a>
-                                        <a href="/status/{{ file.id }}/approved" class="p-1 text-emerald-400 hover:text-emerald-200 transition-all text-xs" title="{{ _('approve') }}">
+<a href="{{ request.script_root }}/status/{{ file.id }}/approved" class="p-1 text-emerald-400 hover:text-emerald-200 transition-all text-xs" title="{{ _('approve') }}">
                                             <i class="bi bi-check-circle-fill"></i>
                                         </a>
-                                        <a href="/status/{{ file.id }}/rejected" class="p-1 text-red-400 hover:text-red-200 transition-all text-xs" title="{{ _('rejected') }}">
+<a href="{{ request.script_root }}/status/{{ file.id }}/rejected" class="p-1 text-red-400 hover:text-red-200 transition-all text-xs" title="{{ _('rejected') }}">
                                             <i class="bi bi-x-circle-fill"></i>
                                         </a>
 
@@ -550,7 +550,7 @@
                 tableBody.innerHTML = '<tr><td class="py-2 px-2 text-white/70" colspan="2">جاري تحميل المتصلين...</td></tr>';
             }
 
-            fetch('/api/online_users')
+fetch(`${request.script_root}/api/online_users`)
                 .then(res => res.json())
                 .then(data => {
                     const users = (data && data.users) ? data.users : [];
