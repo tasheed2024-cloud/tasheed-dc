@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+env/
+.venv/
+venv/
+ENV/
+.Python
+*.pyo
+*.pyd
+*.pdb
+*.egg-info/
+.eggs/
+*.manifest
+*.spec
+# Distribution/build
+build/
+dist/
+*.egg
+*.whl
+
+# VS Code
+.vscode/
+.history/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+
+# Editor
+*.swp
+*~
+.idea/
+
+# Local config
+.gitconfig
+.python_history
